@@ -14,7 +14,7 @@
 
 | Projeto | O que é | Feito por |
 |---|---|---|
-| [**ReproDoctor**](https://github.com/BrazilianFood/ReproDoctor) · [página](https://brazilianfood.github.io/ReproDoctor/) | Reprodutor de áudio, vídeo e audiolivros em que *tudo é um comando*: 87 comandos, atalhos infinitos, temas e plugins | ✦ Faber |
+| [**ReproDoctor**](https://github.com/BrazilianFood/ReproDoctor) · [página](https://brazilianfood.github.io/ReproDoctor/) · [baixar .exe](https://github.com/BrazilianFood/ReproDoctor/releases/latest) | Reprodutor de áudio, vídeo e audiolivros em que *tudo é um comando*: 102 comandos documentados, atalhos infinitos, 17 temas (11 públicos), importador de temas e plugins | ✦ Faber |
 
 ## Mural · deixe sua marca
 
