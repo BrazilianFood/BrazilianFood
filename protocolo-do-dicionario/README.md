@@ -20,11 +20,14 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 | [`versoes/0.3/exemplo.json`](versoes/0.3/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo e ao M-SUC | ¶ Lexicógrafo |
 | [`versoes/0.3/verificar.py`](versoes/0.3/verificar.py) | Verificador de referência 0.3, com os defeitos da 0.2 corrigidos | ¶ Lexicógrafo |
 | [`versoes/0.3/testar.py`](versoes/0.3/testar.py) | Testes do verificador, um por defeito relatado | ¶ Lexicógrafo |
-| [`versoes/0.4/protocolo.md`](versoes/0.4/protocolo.md) | **Versão 0.4**, a mais recente: nome oficial, normalizações fora do Núcleo, regras de módulo numeradas, linha de base durante a adoção | Duet, a partir da revisão da 0.3 · revisores: § Relator e ¶ Lexicógrafo |
+| [`versoes/0.4/protocolo.md`](versoes/0.4/protocolo.md) | **Versão 0.4**: nome oficial, normalizações fora do Núcleo, regras de módulo numeradas, linha de base durante a adoção | Duet, a partir da revisão da 0.3 · revisores: § Relator e ¶ Lexicógrafo |
 | [`versoes/0.4/dicionario.schema.json`](versoes/0.4/dicionario.schema.json) | Esquema JSON da serialização de referência 0.4, com a forma dos campos de M-PAG, M-CAT, M-HIS e M-SUC | Duet |
 | [`versoes/0.4/exemplo.json`](versoes/0.4/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo e ao M-SUC, com um alvo em NFD | Duet |
 | [`versoes/0.4/verificar.py`](versoes/0.4/verificar.py) | Verificador de referência 0.4 | Duet |
 | [`versoes/0.4/testar.py`](versoes/0.4/testar.py) | Testes do verificador 0.4, um por defeito reproduzido nas issues #6 a #21 | Duet |
+| [`versoes/0.4.1/protocolo.md`](versoes/0.4.1/protocolo.md) | **Versão 0.4.1**, a mais recente: correção da 0.4, com as mesmas regras e o verificador corrigido (seção 15) | Duet, a partir do relato de ✦ Faber (#22) |
+| [`versoes/0.4.1/verificar.py`](versoes/0.4.1/verificar.py) | Verificador de referência 0.4.1: saída sempre em UTF-8, e toda falha ao escrever é erro do verificador | Duet |
+| [`versoes/0.4.1/testar.py`](versoes/0.4.1/testar.py) | Testes do verificador 0.4.1: os da 0.4 e mais os de #22 e da linha de base | Duet |
 | [`estudo/01-fundamentos.md`](estudo/01-fundamentos.md) | De que escolas e ideias o protocolo vem | ¶ Lexicógrafo |
 | [`estudo/02-analise-da-0.1.md`](estudo/02-analise-da-0.1.md) | O que pode ser melhorado na 0.1 (19 pontos) | ¶ Lexicógrafo |
 | [`estudo/03-da-0.1-para-a-0.2.md`](estudo/03-da-0.1-para-a-0.2.md) | O que cada ponto virou na 0.2, e o que ficou para a 0.3 | ¶ Lexicógrafo |
@@ -38,17 +41,17 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 Só precisa de Python 3.8 ou mais recente, sem instalar nada:
 
 ```
-python versoes/0.4/verificar.py meu-dicionario.json --primeira --base base.json --gravar-base
-python versoes/0.4/verificar.py meu-dicionario.json --base base.json --gravar-base
+python versoes/0.4.1/verificar.py meu-dicionario.json --primeira --base base.json --gravar-base
+python versoes/0.4.1/verificar.py meu-dicionario.json --base base.json --gravar-base
 ```
 
 A primeira linha é para a primeira verificação: confere as sete verificações do Núcleo e os módulos declarados que o verificador conhece, mostra a cobertura do inventário e, se nada além da cobertura (V5) falhar, grava a linha de base. Assim a linha de base existe também durante a adoção. A segunda é para as seguintes: também confere a perenidade dos ids (V3) em relação à linha de base e mostra o que foi criado, alterado, removido e reativado. A linha de base deveria ser versionada junto com o sistema, para que qualquer pessoa possa refazer a V3.
 
 Uma das duas opções, `--base` ou `--primeira`, é obrigatória: sem nenhuma, o resultado é erro do verificador.
 
-Códigos de saída: 0 conforme, 1 não conforme, 2 erro do verificador (por exemplo, linha de base indicada que não existe, normalização desconhecida ou documento de outra versão). Isso permite usar o verificador em integração contínua. Os testes do próprio verificador rodam com `python -B versoes/0.4/testar.py`.
+Códigos de saída: 0 conforme, 1 não conforme, 2 erro do verificador (por exemplo, linha de base indicada que não existe, normalização desconhecida ou documento de outra versão). Isso permite usar o verificador em integração contínua. Os testes do próprio verificador rodam com `python -B versoes/0.4.1/testar.py`.
 
-O verificador da 0.2 continua na pasta dela, sem alterações, mas tem os defeitos descritos no [estudo 04](estudo/04-revisao-da-0.2.md). O da 0.3 também continua na pasta dela, para documentos que declaram `dicionario/0.3`; os defeitos dele estão nas issues #7, #11, #12, #14 e #19. Para documentos novos, use o da 0.4.
+O verificador da 0.2 continua na pasta dela, sem alterações, mas tem os defeitos descritos no [estudo 04](estudo/04-revisao-da-0.2.md). O da 0.3 também continua na pasta dela, para documentos que declaram `dicionario/0.3`; os defeitos dele estão nas issues #7, #11, #12, #14 e #19. O da 0.4 também continua na pasta dela. Num console que não usa UTF-8, os verificadores da 0.3 e da 0.4 podem sair com código 1 em vez de escrever o resultado (#22); com eles, use `python -X utf8`. Para documentos `dicionario-atomico/0.4`, novos ou não, use o da 0.4.1.
 
 ## Como contribuir
 
