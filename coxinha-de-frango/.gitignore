@@ -7,5 +7,5 @@ data/
 downloads/
 launcher/build/
 *.spec
-CoxinhadeFrango.exe
+/CoxinhadeFrango.exe
 dist/
