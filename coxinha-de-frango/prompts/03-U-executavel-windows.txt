@@ -1,0 +1,6 @@
+PROMPT 03 — USUÁRIO — Criar o executável CoxinhadeFrango.exe
+Ordem: 3º prompt · Origem: usuário · Aspecto: distribuição, facilidade de uso no Windows
+Data: 2026-11-21 · Resultado: versão 1.0.2 (inicializador + ícone)
+========================================================================================
+
+Ora, crie um executável CoxinhadeFrango.exe Oq custa? selecionar um item é incontáveis vezes melhor que ter que digitar .venv/Scripts/..

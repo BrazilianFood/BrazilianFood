@@ -1,0 +1,11 @@
+PROMPT 04 — USUÁRIO — Resposta: não criar atalho na Área de Trabalho
+Ordem: 4º prompt · Origem: usuário (resposta a uma pergunta do assistente) · Aspecto: confirmação
+Data: 2026-11-21 · Resultado: nenhuma alteração
+========================================================================================
+
+Contexto: o assistente perguntou “Criar um atalho do .exe na Área de Trabalho?” com os botões
+“Sim, na Área de Trabalho” / “Não precisa”.
+
+Texto do usuário (botão escolhido):
+
+No need

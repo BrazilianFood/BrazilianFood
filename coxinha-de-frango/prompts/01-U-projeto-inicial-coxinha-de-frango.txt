@@ -1,0 +1,138 @@
+PROMPT 01 — USUÁRIO — Projeto inicial (especificação completa da aplicação)
+Ordem: 1º prompt · Origem: usuário · Aspecto: especificação geral, stack, funcionalidades, interface, entregáveis
+Data: 2026-11-21 · Resultado: versão 1.0.0
+========================================================================================
+
+# Projeto: Coxinha de Frango 🍗
+
+## Objetivo
+Crie uma aplicação web local chamada **Coxinha de Frango** para baixar vídeos do YouTube
+para armazenamento e backup pessoal. Ela roda na minha máquina (ou num servidor doméstico)
+e é usada pelo navegador. Deve priorizar a **máxima qualidade disponível**, incluindo
+4K, 8K, 60fps e HDR quando o vídeo oferecer.
+
+## Stack técnica
+- **Backend:** Python 3.11+ com FastAPI
+- **Motor de download:** yt-dlp (usado como biblioteca Python, não via subprocess)
+- **Pós-processamento:** ffmpeg (junção de vídeo+áudio, conversão de áudio, embutir metadados)
+- **Fila de tarefas:** fila assíncrona interna (asyncio + worker em thread pool), sem Redis,
+  para manter a instalação simples. Concorrência configurável (padrão: 2 downloads simultâneos)
+- **Banco de dados:** SQLite (via SQLModel ou SQLAlchemy) para histórico e estado da fila
+- **Progresso em tempo real:** WebSocket ou Server-Sent Events
+- **Frontend:** HTML + JavaScript puro (ou Alpine.js) servido pelo próprio FastAPI, sem etapa de build
+- **Empacotamento:** Dockerfile + docker-compose.yml, além de instruções para rodar sem Docker
+
+## Funcionalidades obrigatórias
+
+### 1. Análise da URL
+- Campo para colar a URL (vídeo único, playlist ou canal)
+- Validar que a URL é do YouTube (youtube.com, youtu.be, music.youtube.com)
+- Botão "Analisar", que mostra: miniatura, título, canal, duração, data de publicação
+  e a lista de formatos disponíveis
+- Para playlists/canais: listar os itens com checkbox para selecionar quais baixar
+
+### 2. Seleção de qualidade
+Oferecer predefinições claras:
+- **Máxima qualidade** (padrão): `bestvideo*+bestaudio/best`, sem limite de resolução
+- **Máxima qualidade compatível**: priorizar H.264/AAC em MP4 (toca em qualquer dispositivo)
+- **Limites de resolução**: 4320p (8K), 2160p (4K), 1440p, 1080p, 720p, 480p
+- **Somente áudio**: melhor áudio original (Opus/M4A) ou convertido para MP3 320kbps / FLAC
+- **Modo avançado**: tabela com todos os formatos (ID, resolução, fps, codec de vídeo,
+  codec de áudio, HDR, tamanho estimado) para escolha manual de vídeo + áudio
+
+Regras de qualidade:
+- Resoluções acima de 1080p geralmente usam VP9 ou AV1 com áudio Opus: nesse caso,
+  usar contêiner **MKV** por padrão (sem recodificar), com opção de MP4
+- Nunca recodificar o vídeo, a não ser que o usuário peça explicitamente; apenas remux
+- Preservar HDR e 60fps quando disponíveis
+- Exibir aviso quando o formato escolhido não tocar em players comuns (ex.: AV1 em TVs antigas)
+
+### 3. Opções extras por download
+- Baixar legendas (manuais e/ou automáticas) com escolha de idiomas (padrão: pt, en),
+  com opção de embutir no arquivo ou salvar como .srt/.vtt
+- Embutir miniatura como capa
+- Embutir metadados (título, canal, data, descrição, capítulos)
+- Salvar JSON de informações (`--write-info-json`) para fins de arquivo
+- Template de nome de arquivo configurável. Padrão:
+  `{canal}/{data_publicacao} - {titulo} [{id}].{ext}`
+
+### 4. Fila e progresso
+- Fila visível com status: aguardando, baixando, processando (ffmpeg), concluído, erro
+- Barra de progresso com %, velocidade, tamanho total e tempo restante
+- Botões: pausar/cancelar, tentar novamente, remover da lista
+- Retomar downloads interrompidos (usar arquivos .part do yt-dlp)
+- Tentativas automáticas em caso de erro de rede (3 tentativas com backoff)
+
+### 5. Modo backup/arquivo
+- Usar o recurso `download_archive` do yt-dlp para **nunca baixar o mesmo vídeo duas vezes**
+- "Assinaturas": cadastrar canais ou playlists para verificação periódica (intervalo
+  configurável, ex.: a cada 6h) que baixa automaticamente apenas vídeos novos
+- Verificação de integridade: após o download, conferir com ffprobe que o arquivo
+  abre e tem a duração esperada
+
+### 6. Biblioteca e histórico
+- Página com todos os vídeos baixados: miniatura, título, qualidade, tamanho, data, caminho
+- Busca e filtros (por canal, resolução, data)
+- Abrir pasta do arquivo / reproduzir no navegador quando o formato permitir
+- Estatísticas: total de vídeos, espaço ocupado por canal
+
+### 7. Configurações
+- Pasta de destino
+- Qualidade padrão e contêiner padrão (MKV/MP4)
+- Número de downloads simultâneos e limite de velocidade opcional
+- Opção de usar arquivo de cookies (cookies.txt) da minha própria conta, para acessar
+  meus vídeos privados/não listados e conteúdo com restrição de idade
+- Botão "Atualizar yt-dlp" e verificação automática de nova versão na inicialização
+  (o YouTube muda com frequência e versões antigas param de funcionar)
+
+## Interface
+- Nome e identidade: **Coxinha de Frango**, com um ícone de coxinha 🍗 e paleta
+  em tons de dourado/laranja sobre fundo escuro (com modo claro opcional)
+- Layout responsivo (funciona no celular, acessando pela rede local)
+- Abas: Baixar · Fila · Biblioteca · Assinaturas · Configurações
+- Mensagens de erro em português e compreensíveis (ex.: "Vídeo indisponível na sua região",
+  "Este vídeo exige login, configure seus cookies")
+
+## Estrutura de pastas sugerida
+coxinha-de-frango/
+├── app/
+│   ├── main.py            # FastAPI, rotas e WebSocket
+│   ├── downloader.py      # integração com yt-dlp (opções, hooks de progresso)
+│   ├── queue.py           # fila e workers
+│   ├── scheduler.py       # verificação periódica das assinaturas
+│   ├── models.py          # tabelas SQLite
+│   ├── config.py          # configurações (arquivo + variáveis de ambiente)
+│   └── static/            # index.html, app.js, styles.css, ícone
+├── data/                  # banco SQLite, archive.txt, cookies.txt (fora do git)
+├── downloads/             # destino padrão
+├── tests/
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+
+## Requisitos de qualidade do código
+- Código tipado, organizado em módulos e com docstrings em português
+- Tratamento de erros em todas as chamadas ao yt-dlp e ffmpeg
+- Logs em arquivo com rotação
+- Testes com pytest para: validação de URL, montagem das opções do yt-dlp a partir
+  das escolhas do usuário, e a lógica da fila (usar mocks, sem baixar vídeos reais)
+- Verificar na inicialização se o ffmpeg está instalado e mostrar instruções claras se faltar
+- Segurança: por padrão, escutar só em 127.0.0.1; senha opcional para acesso via rede local;
+  sanitizar nomes de arquivos; nunca executar comandos shell com entrada do usuário
+
+## Entregáveis
+1. Código completo e funcional
+2. README.md em português com: instalação (Windows, macOS, Linux e Docker),
+   como exportar cookies do navegador, como atualizar o yt-dlp, e solução de problemas comuns
+3. Exemplo de configuração (.env.example)
+
+## Ordem de desenvolvimento
+1. Núcleo: downloader.py com yt-dlp + ffmpeg funcionando pela linha de comando
+2. API FastAPI + fila + progresso em tempo real
+3. Frontend (abas Baixar e Fila)
+4. Biblioteca, histórico e SQLite
+5. Assinaturas e modo arquivo
+6. Configurações, Docker, testes e README
+
+Ao final de cada etapa, rode e teste antes de seguir para a próxima.

@@ -1,0 +1,72 @@
+ÍNDICE DOS PROMPTS — Coxinha de Frango 🍗
+========================================================================================
+
+Esta pasta guarda TODOS os prompts usados para criar a aplicação, um por arquivo .txt.
+
+NOME DOS ARQUIVOS
+  NN-U-assunto.txt      → prompt enviado pelo USUÁRIO (NN = ordem: 01 = primeiro, 02 = segundo…)
+  NN.N-U-assunto.txt    → prompt do usuário contido dentro do prompt NN, em documento próprio
+  NN.N-A-assunto.txt    → prompt interno escrito pelo ASSISTENTE para si mesmo a partir do prompt NN
+                          (planos e especificações seguidos durante a criação; não houve subagentes
+                          nem outros modelos)
+  Os prompts do usuário estão na íntegra, exatamente como foram enviados.
+
+CATÁLOGO (ordem · origem · aspecto · versão resultante)
+----------------------------------------------------------------------------------------
+01    U  Especificação geral da aplicação (stack, funcionalidades, interface)       → 1.0.0
+         01-U-projeto-inicial-coxinha-de-frango.txt
+01.1  A  Plano de implementação inicial (arquitetura e decisões técnicas)
+         01.1-A-plano-de-implementacao-inicial.txt
+02    U  Instalar o ffmpeg e testar o fluxo completo (resposta)                    → 1.0.1
+         02-U-instalar-ffmpeg-e-testar.txt
+02.1  A  Plano de testes reais com ffmpeg e correções
+         02.1-A-plano-de-testes-com-ffmpeg.txt
+03    U  Executável CoxinhadeFrango.exe                                            → 1.0.2
+         03-U-executavel-windows.txt
+03.1  A  Especificação do inicializador .exe e do ícone
+         03.1-A-especificacao-do-inicializador.txt
+04    U  Não criar atalho na Área de Trabalho (resposta)                           → sem mudança
+         04-U-resposta-sem-atalho.txt
+05    U  Mostrar na pasta, seletor de pasta, miniabas e Dicionário                 → 1.1.0
+         05-U-mostrar-na-pasta-seletor-miniabas-dicionario.txt
+05.1  U  PROMPT-MESTRE das Miniabas e do Dicionário — versão 1 (documento próprio)
+         05.1-U-prompt-mestre-miniabas-e-dicionario-v1.txt
+05.2  A  Plano das miniabas, do Dicionário e das pastas
+         05.2-A-plano-miniabas-dicionario-e-pastas.txt
+06    U  Pasta de prompts, trechos, Home, autocorreção, Dicionário, miniabas       → 1.2.0
+         06-U-trechos-home-autocorrecao-e-ajustes.txt
+06.1  A  Diagnóstico (bloqueio do YouTube) e plano da versão 1.2.0
+         06.1-A-diagnostico-e-plano-versao-1-2.txt
+07    U  Correções: mostrar na pasta, seletor/configurações, Home e Dicionário vazios,
+         pasta na página Baixar                                                    → 1.2.1
+         07-U-correcoes-pastas-configuracoes-e-servidor-antigo.txt
+07.1  A  Diagnóstico (servidor antigo esquecido aberto, Explorer→Documentos) e plano 1.2.1
+         07.1-A-diagnostico-e-plano-versao-1-2-1.txt
+08    U  Trecho parado em “Conectando ao servidor do YouTube”                      → 1.2.2
+         08-U-trecho-parado-em-conectando.txt
+08.1  A  Diagnóstico (YouTube limitando o ffmpeg, ffmpeg órfão) e plano 1.2.2
+         08.1-A-diagnostico-e-plano-versao-1-2-2.txt
+09    U  Bloqueio do YouTube mesmo trocando de VPN                                 → 1.2.3
+         09-U-bloqueio-do-youtube-mesmo-trocando-de-vpn.txt
+09.1  A  Diagnóstico (IPv6 fora da VPN, recarga do yt-dlp, cookies travados) e plano 1.2.3
+         09.1-A-diagnostico-e-plano-versao-1-2-3.txt
+
+CATÁLOGO POR ASPECTO
+----------------------------------------------------------------------------------------
+Especificação geral ............ 01, 01.1
+Testes e qualidade ............. 02, 02.1
+Distribuição (Windows/.exe) .... 03, 03.1, 04, 07.1
+Pastas e arquivos .............. 05, 05.2, 07, 07.1
+Miniabas ....................... 05.1, 05.2, 06 (item 5)
+Dicionário ..................... 05.1, 05.2, 06 (item 4)
+Trechos de vídeo ............... 06 (item 1), 06.1, 08, 08.1
+Home / dashboard ............... 06 (item 2), 06.1
+Autocorreção / bugs ............ 06 (item 3), 06.1, 07, 07.1, 09, 09.1
+Catalogação de prompts ......... 06 (item 0)
+
+VERSÕES DO PROMPT-MESTRE DAS MINIABAS
+----------------------------------------------------------------------------------------
+v1 (05.1) é a única. No prompt 06 (item 5.1) o usuário pediu que miniabas abertas apareçam por
+cima de uma maximizada e que, SE o prompt-mestre dissesse o contrário, fosse criada uma nova versão.
+O prompt-mestre não trata da sobreposição (só diz que a maximizada "ocupa o tamanho total da
+janela"), portanto nenhuma v2 foi criada. A mudança está documentada no Dicionário (DIC-COM-0032).

@@ -1,0 +1,6 @@
+PROMPT 09 — USUÁRIO — Bloqueio do YouTube mesmo trocando de VPN
+Ordem: 9º prompt do usuário · Origem: usuário (na íntegra) · Aspecto: autocorreção, bloqueio anti-robô
+Data: 2026-11-21 · Versão resultante: 1.2.3
+========================================================================================
+
+O youtube bloqueou denovo o acesso e mesmo mudando de vpn não resolve. Durou mais dessa vez que da outra, mas voltou a bloquear e mesmo com novas tentativas em 10m permaneceu bloqueado. Descubra e implemente novas formas para continuar fazendo o download

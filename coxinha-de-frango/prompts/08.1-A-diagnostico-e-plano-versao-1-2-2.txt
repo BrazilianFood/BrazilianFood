@@ -1,0 +1,32 @@
+PROMPT 08.1 — ASSISTENTE (prompt interno) — Diagnóstico e plano da versão 1.2.2
+Ordem: derivado do prompt 08 · Origem: assistente · Aspecto: trechos, ffmpeg, processos órfãos
+Data: 2026-11-21
+========================================================================================
+
+DIAGNÓSTICO (com medições, antes de mudar código)
+- Tarefa: trecho 0:00–1:00:42 de uma live de 7h22 (cxuF5siTUQw), 1440p, parada em
+  “Conectando…” desde 16:10. ffmpeg rodando, .mkv.part com 0 bytes após 9 min, ~1,6 MB recebidos.
+- Testes com os MESMOS endereços do ffmpeg, 20 s cada:
+    vídeo itag 400: rápido com ou sem -request_size;
+    áudio itag 251 (387 MB): SEM -request_size 0,25 MB (≈12 KB/s); COM -request_size 10 MiB,
+    10 min de áudio em < 20 s.
+  → O YouTube limita o pedido único e aberto do ffmpeg (o yt-dlp normal pede em pedaços de 10 MiB);
+    o muxer espera o áudio, então nada é gravado.
+- Problemas relacionados encontrados no caminho:
+    · a tela fica em “Conectando…”/0% durante todo trecho (o ffmpeg não gera ganchos de progresso);
+    · Cancelar/Pausar não interrompem o ffmpeg (o yt-dlp fica preso em proc.wait());
+    · ao reiniciar o servidor, o ffmpeg sobrevive como órfão e continua gravando o mesmo .part
+      que a instância nova retoma (vi dois ffmpeg no mesmo arquivo).
+
+PLANO
+1. ffmpeg_args_trechos(): -request_size 10 MiB quando o ffmpeg instalado suporta (detectado por
+   `ffmpeg -h protocol=http`, em cache) — ffmpeg antigo continua funcionando sem a opção.
+2. _MonitorTrechos: pós-processador before_dl informa o .part e o tamanho estimado; thread lê o
+   tamanho a cada 1 s → bytes, velocidade, %, tempo restante. Ocultar a etapa interna da tela.
+3. Registrar o Popen do yt-dlp por thread (subclasse em yt_dlp.downloader.external, reaplicada
+   após recarregar o yt-dlp); com cancelamento, o monitor mata o ffmpeg.
+4. encerrar_ffmpegs() em /api/restart, /api/desligar e no fim do lifespan.
+5. Testes (unitários + reais num servidor isolado na porta 8790: trecho no meio do vídeo,
+   progresso ao vivo, cancelar). Dicionário (regra de manutenção). Versão 1.2.2.
+6. Aplicar: reiniciar a Coxinha, encerrar os órfãos da versão anterior e acompanhar o trecho do
+   usuário até “Íntegro”.

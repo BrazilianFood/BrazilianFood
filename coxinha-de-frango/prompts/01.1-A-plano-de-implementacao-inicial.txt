@@ -1,0 +1,55 @@
+PROMPT 01.1 — ASSISTENTE (prompt interno) — Plano de implementação da versão 1.0.0
+Ordem: derivado do prompt 01 · Origem: assistente (Claude), escrito para si mesmo · Aspecto: arquitetura e decisões técnicas
+Data: 2026-11-21
+========================================================================================
+
+Observação: não foram usados subagentes nem outros modelos. Este é o roteiro de trabalho que o
+assistente seguiu, escrito em forma de prompt para poder ser reutilizado.
+
+----------------------------------------------------------------------------------------
+Implemente a Coxinha de Frango seguindo o prompt 01, com estas decisões:
+
+AMBIENTE
+- Criar .venv com Python 3.11; instalar fastapi, uvicorn[standard], yt-dlp[default], sqlmodel,
+  pydantic-settings, python-multipart, httpx, pytest.
+- O yt-dlp atual exige um runtime JavaScript para o YouTube: detectar deno/node/bun e passar
+  js_runtimes ao YoutubeDL.
+
+CONFIGURAÇÃO (config.py)
+- pydantic-settings com prefixo COXINHA_ e .env; alterações da interface em data/settings.json;
+  conjunto EDITABLE_FIELDS (host/porta/senha/pastas de dados só pelo ambiente).
+
+NÚCLEO (downloader.py)
+- validate_url (lista branca de hosts), classify_url, extract_video_id.
+- DownloadOptions (pydantic) → build_ydl_opts puro (testável): formatos por predefinição
+  (limites com format_sort "res:N" para funcionar com vídeos verticais), MKV por padrão e MP4 no
+  modo compatível, archive, cookies, rate limit, windowsfilenames, pós-processadores na ordem do
+  yt-dlp (legendas → miniatura → áudio → recodificar → embutir legendas → metadados → capa).
+- Template amigável {canal}/{data_publicacao}... convertido para %(…)s com validação de caminho.
+- Progresso agregado vídeo+áudio por hooks; pausa/cancelamento por exceção nos hooks.
+- translate_error: tabela de trechos → mensagem PT + "temporário?".
+- verify_integrity com ffprobe (faixas + duração).
+- CLI python -m app.downloader para a etapa 1.
+
+FILA (queue.py)
+- Jobs no SQLite; dispatcher asyncio que inicia tarefas enquanto houver vagas (concorrência lida
+  das configurações a cada rodada); downloads em ThreadPoolExecutor; progresso via
+  loop.call_soon_threadsafe; backoff 5/10/20 s para erros temporários; ao reiniciar, tarefas
+  ativas voltam para "aguardando" (retomada pelo .part).
+
+ASSINATURAS (scheduler.py)
+- A cada 60 s verificar assinaturas vencidas; extract_flat; filtrar por archive, fila e
+  "vistos" (opção de ignorar os existentes na 1ª verificação).
+
+API (main.py)
+- Rotas REST para análise, downloads, fila, biblioteca, assinaturas, configurações, cookies,
+  atualização do yt-dlp e reinício; WebSocket /ws; login opcional por cookie HMAC só para acessos
+  fora do loopback.
+
+FRONTEND
+- HTML + JS puro, sem build, abas, tema escuro dourado com modo claro, responsivo; escapar todo
+  texto vindo do YouTube.
+
+ENTREGA
+- Testes (URL, opções, fila com mocks), Dockerfile, docker-compose, README, .env.example.
+- Testar cada etapa de verdade (análise real, download real, interface no navegador).

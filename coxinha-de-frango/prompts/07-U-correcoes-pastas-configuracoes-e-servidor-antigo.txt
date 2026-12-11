@@ -1,0 +1,10 @@
+PROMPT 07 — USUÁRIO — Correções: mostrar na pasta, seletor/configurações, Home e Dicionário vazios, pasta na página Baixar
+Ordem: 7º prompt do usuário · Origem: usuário (na íntegra) · Aspecto: correção de bugs, pastas
+Data: 2026-11-21 · Versão resultante: 1.2.1
+========================================================================================
+
+Corrigir algumas coisas:
+1. Na janela da fila que aparecem os downloads concluídos, com erro ou baixando quando clica no endereço da pasta dos downloads bem sucedidos, ou no botão mostrar na pasta não funciona. Na janela biblioteca o linke botão até abrem mas levam para a pasta errada (documentos).
+2. na configurações o botão de navegar nas pastas não funciona. Abre algo vazio. E os campos editáveis quando tenta editar aparece erro de campos não editáveis.
+3. Não sei pq mas quando executo a aplicação as informações do dicionário não aparececem e  tela de home fica com as caixas vazias. Descubra pq e ajeite.
+E adicionar um botão de selecionar a pasta de download diretamente na página de baixar também.

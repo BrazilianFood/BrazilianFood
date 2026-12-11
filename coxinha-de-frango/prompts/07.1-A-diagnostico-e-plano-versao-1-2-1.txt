@@ -1,0 +1,43 @@
+PROMPT 07.1 — ASSISTENTE (prompt interno) — Diagnóstico e plano da versão 1.2.1
+Ordem: derivado do prompt 07 · Origem: assistente · Aspecto: diagnóstico de bugs, pastas, launcher
+Data: 2026-11-21
+========================================================================================
+
+DIAGNÓSTICO (feito antes de escrever código)
+- Causa comum dos itens 2 e 3 (e parte do 1): uma instância 1.0.0, iniciada às 12:13 com
+  "python -m app", continuava na porta 8000. O CoxinhadeFrango.exe via "a Coxinha já está
+  rodando" e só abria o navegador. O HTML/JS são lidos do disco a cada pedido (versão nova), mas
+  o Python só é carregado ao iniciar (versão velha):
+    · Home vazia → /api/painel não existe na 1.0.0;
+    · Dicionário vazio → /api/dicionario não existe;
+    · seletor de pasta "vazio" → /api/pastas não existe;
+    · "Campos não editáveis" → a 1.0.0 não conhece cookies_navegador e proxy.
+- Bug real do item 1 (Biblioteca → "Documentos"): subprocess.Popen(["explorer", "/select,<arq>"])
+  com espaços no caminho vira "/select,C:\...com espaços..." TODO entre aspas; o Explorer não
+  entende e abre Documentos. Precisa ser: explorer /select,"<arq>".
+- Item 1 na Fila (vídeo kVy8zSfuRc0): o usuário moveu o arquivo de Bistecones\alanzoka para
+  Alanzoka\AlanzokaLives; o endereço guardado ficou velho → "O arquivo não existe mais no disco".
+
+PLANO
+1. pastas.mostrar_na_pasta: no Windows, linha montada à mão: explorer /select,"<arquivo>"
+   (caminhos do Windows não podem ter aspas → sem injeção). Teste de regressão com espaços.
+2. Arquivo movido/renomeado: localizar_arquivo() procura por nome igual ou "[id do vídeo]" +
+   extensão nas pastas de destino e nas pastas acima delas (limite de 4 s; pula AppData, .git…).
+   Achou → atualiza Job.filepath e LibraryItem.filepath e mostra o novo lugar (aviso amarelo).
+   Não achou → abre a pasta mais próxima que existe, com aviso. Nunca mais "não faz nada".
+3. Servidor desatualizado:
+   · main.py: assinatura do código (caminho|tamanho|mtime de app/**/*.py) ao iniciar;
+     GET /api/versao (pública) diz se o código no disco mudou; POST /api/desligar (só local).
+   · Página: <meta name="coxinha-versao">; verificarVersao() ao abrir, a cada 60 s e no foco;
+     aviso com "↻ Reiniciar a Coxinha agora" (404 em /api/versao também conta como antigo).
+   · Launcher: se a Coxinha aberta estiver desatualizada, desliga-a (/api/desligar; se for velha
+     demais, encerra o PID da porta via netstat) e sobe a atual. Recompilar o .exe.
+4. Configurações: enviar só os campos alterados; "não editáveis" sugere reiniciar.
+   Janela nativa: saída em UTF-8 e abre na pasta atual do seletor.
+5. Página Baixar: campo "Salvar em" + 📁 Selecionar… + ↺ Padrão. DownloadOptions.pasta_destino
+   (caminho absoluto, validado) → paths.home do yt-dlp. Apagar da biblioteca aceita também as
+   pastas escolhidas por download.
+6. Dicionário (regra de manutenção): entradas novas, histórico 1.2.1 nas alteradas; testes.
+7. Teste real: rodar o .exe com a 1.0.0 aberta (deve trocar), clicar nos botões de pasta da Fila
+   e da Biblioteca e conferir a janela do Explorer aberta (Shell.Application), seletor e salvar
+   nas Configurações, baixar um vídeo curto numa pasta escolhida na página Baixar e limpar depois.

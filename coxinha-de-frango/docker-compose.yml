@@ -1,0 +1,18 @@
+services:
+  coxinha:
+    build: .
+    image: coxinha-de-frango:latest
+    container_name: coxinha-de-frango
+    restart: unless-stopped
+    ports:
+      # Só este computador. Para acessar pelo celular, troque por "8000:8000"
+      # e defina COXINHA_PASSWORD no arquivo .env
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      COXINHA_HOST: 0.0.0.0
+    volumes:
+      - ./data:/data
+      - ./downloads:/downloads

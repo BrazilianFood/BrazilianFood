@@ -1,0 +1,37 @@
+PROMPT 06.1 — ASSISTENTE (prompt interno) — Diagnóstico e plano da versão 1.2.0
+Ordem: derivado do prompt 06 · Origem: assistente · Aspecto: diagnóstico de bugs, autocorreção, trechos, Home
+Data: 2026-11-21
+========================================================================================
+
+DIAGNÓSTICO (feito antes de escrever código)
+- Log do usuário: todas as análises/downloads falhavam com "Sign in to confirm you're not a bot".
+  Testes: falha em TODOS os vídeos e TODOS os clientes (tv, tv_simply, web_embedded, mweb,
+  android_vr, ios, web_safari), inclusive com o yt-dlp nightly 2026.11.20 → é bloqueio do
+  ENDEREÇO DE INTERNET, não do yt-dlp. Atualizar não resolve sozinho. Minutos depois o bloqueio
+  caiu (é intermitente).
+- O servidor do usuário rodava desde 12:13 com a versão 1.0.0 (sem a rota /api/dicionario) →
+  o Dicionário aparecia vazio. Além disso, 153 entradas tinham descrição "—".
+
+PLANO
+1. app/autocorrecao.py: executar(funcao, contexto) em toda chamada ao yt-dlp. Em erro corrigível:
+   checar internet; tentar estratégias (vencedora anterior, clientes alternativos, cookies.txt,
+   cookies do navegador SÓ COM AUTORIZAÇÃO); atualizar yt-dlp (estável → nightly) e RECARREGAR o
+   módulo sem reiniciar; se for bloqueio, levantar AguardandoCorrecao (espera 10→60 min) — a fila
+   reagenda sem gastar tentativas. Lembrar a estratégia que funcionou. Notificações em tempo real
+   (evento "notificacao") com estado e botão de ação. Proxy configurável.
+2. Trechos: DownloadOptions.trechos/trechos_modo/corte_preciso → download_ranges do yt-dlp, nome
+   com "[trecho HH-MM-SS a HH-MM-SS]", junção com concat do ffmpeg (-c copy) no modo único,
+   integridade com folga (cortes em keyframes). Sem archive. Testar com vídeo gerado pelo ffmpeg
+   servido localmente por um servidor com suporte a Range (o http.server do Python não serve).
+   Interface: barra com faixas, alças arrastáveis e por teclado, tempos editáveis, ➕/✕/↺, modo
+   único/separados.
+3. Home: nome/ícone viram botão; GET /api/painel; painéis Agora (gráfico ao vivo), Autocorreção e
+   notificações, Sessão, Saúde, Disco, Biblioteca, Atividade, Próximas verificações, Dica.
+4. Dicionário: o servidor anexa código-fonte real, documentação do código e "Usado por"
+   (chamadas); reescrever todas as descrições "—"; teste que proíbe descrição vazia; preferência
+   "abrir tudo numa miniaba própria"; GZip.
+5. Miniabas: maximizada no fundo (z menor), abertas por cima. O prompt-mestre não fala de
+   sobreposição → NÃO criar nova versão do prompt (regra 5.1.1).
+6. Pasta prompts/: todos os prompts do usuário na íntegra + estes prompts internos, com nomes
+   "NN-U-…" (usuário) e "NN.N-A-…" (assistente) e um índice.
+7. Regra de manutenção: entradas novas, históricos 1.2.0, update_ytdlp marcada como removida.

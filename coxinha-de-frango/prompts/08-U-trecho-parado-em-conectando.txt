@@ -1,0 +1,6 @@
+PROMPT 08 — USUÁRIO — Trecho parado em “Conectando ao servidor do YouTube”
+Ordem: 8º prompt do usuário · Origem: usuário (na íntegra) · Aspecto: diagnóstico de bugs, trechos
+Data: 2026-11-21 · Versão resultante: 1.2.2
+========================================================================================
+
+Um trecho de um vídeo está para baixar há algum tempo e não conseguiu se conectar ainda ao servidor do youtube. Analise e veja oq está acontecendo. Estando tudo certo naõ faça nada, podendo fazer algo, faça.

@@ -1,0 +1,114 @@
+/* Coxinha de Frango 🍗 — MINIABAS, abinhas, lombadas, botões do cantinho e palavras-chave "i".
+   Ver Dicionário › Sistema de Miniabas. */
+@property --desintegrar { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+#miniabas {
+  /* tamanhos das abinhas: base; Tipo 2 = 1/4 da área (metade de cada lado);
+     Tipo 4 = metade da área do Tipo 2 (fator √½ em cada lado, ajustável) */
+  --abinha-l: 44px;
+  --abinha-a: 150px;
+  --abinha-fator-tipo4: 0.7071;
+  --miniaba-mb: 14px; /* diâmetro dos botões de ação */
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+}
+.miniabas-camada { position: absolute; inset: 0; }
+.miniaba {
+  position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column;
+  background: var(--card); border-left: 1px solid var(--line); box-shadow: -10px 0 30px rgba(0, 0, 0, .35);
+  pointer-events: auto; cursor: default; will-change: clip-path, transform;
+  transition: left .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1);
+}
+.miniaba.oculta { display: none; }
+.miniaba.sendo-arrastada { transition: none; z-index: 999 !important; box-shadow: -14px 0 40px rgba(0, 0, 0, .5); opacity: .95; }
+.miniaba.desintegrando {
+  -webkit-mask-image: linear-gradient(to top, transparent var(--desintegrar), #000 calc(var(--desintegrar) + 18%));
+  mask-image: linear-gradient(to top, transparent var(--desintegrar), #000 calc(var(--desintegrar) + 18%));
+}
+
+/* Barra superior: área de arrasto (grab) + botões (pointer) em contêineres separados */
+.miniaba-barra { display: flex; align-items: stretch; min-height: 40px; flex: none;
+  border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--card2), var(--card)); }
+.miniaba-arrasto { flex: 1; display: flex; align-items: center; min-width: 0; padding: 0 12px;
+  cursor: grab; user-select: none; touch-action: none; }
+#miniabas.arrastando, #miniabas.arrastando .miniaba-arrasto { cursor: grabbing; }
+.miniaba-titulo { font-weight: 700; font-size: .9rem; color: var(--gold2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.miniaba-botoes { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; flex: none; cursor: default; }
+.mb-btn { position: relative; display: grid; place-items: center; width: var(--miniaba-mb); height: var(--miniaba-mb);
+  padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: rgba(0, 0, 0, .65); font: 700 11px/1 system-ui, sans-serif; }
+.mb-btn::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; } /* área de clique maior, ainda "pointer" */
+.mb-btn::before { content: attr(data-icone); opacity: 0; transition: opacity .08s; }
+.mb-btn:hover::before, .mb-btn:focus-visible::before { opacity: 1; }
+.mb-amarelo { background: #febc2e; }
+.mb-verde { background: #28c840; }
+.mb-vermelho { background: #ff5f57; }
+.miniaba-conteudo { flex: 1; min-height: 0; overflow: auto; }
+.miniaba.is-max { border-left: 0; }
+.miniaba.is-max .miniaba-conteudo > * { max-width: 980px; margin-left: auto; margin-right: auto; }
+.miniaba-indicador { position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; z-index: 1000; pointer-events: none;
+  background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+
+/* Lombada: faixa de 1/3 da largura que sobra da miniaba coberta por navegação */
+.miniaba-lombada-rotulo { display: none; }
+.miniaba.is-lombada { overflow: hidden; background: var(--card2); box-shadow: -6px 0 18px rgba(0, 0, 0, .35); }
+.miniaba.is-lombada .miniaba-barra, .miniaba.is-lombada .miniaba-conteudo { display: none; }
+.miniaba.is-lombada .miniaba-lombada-rotulo {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; height: 100%; padding: 14px 6px;
+  border: 0; border-right: 1px solid var(--line); color: var(--muted); cursor: pointer; font: inherit;
+  background: repeating-linear-gradient(180deg, transparent 0 22px, color-mix(in srgb, var(--gold) 6%, transparent) 22px 23px);
+}
+.miniaba.is-lombada .miniaba-lombada-rotulo:hover { color: var(--gold2); background-color: color-mix(in srgb, var(--gold) 8%, transparent); }
+.lombada-seta { font-size: 1.1rem; }
+.lombada-texto { writing-mode: vertical-rl; transform: rotate(180deg); max-height: calc(100% - 40px);
+  font-weight: 650; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Abinhas (marcadores de livro): a primeira do DOM fica embaixo (column-reverse) */
+.abinhas { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 2000; max-height: 92vh;
+  display: flex; flex-direction: column-reverse; gap: 6px; pointer-events: none; }
+.abinhas.lado-esquerdo { right: auto; left: 0; }
+.abinha {
+  --l: var(--abinha-l); --a: var(--abinha-a);
+  flex: none; width: var(--l); height: var(--a); padding: 6px 0; overflow: hidden; pointer-events: auto; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-right: 0; border-radius: 10px 0 0 10px;
+  background: linear-gradient(90deg, var(--gold2), var(--orange)); color: var(--accent-text);
+  font: 700 .78rem/1.1 system-ui, sans-serif; box-shadow: -4px 2px 12px rgba(0, 0, 0, .35);
+  transition: width .2s, height .2s, transform .15s; animation: abinha-chega .3s cubic-bezier(.2, .8, .2, 1);
+}
+.abinhas.lado-esquerdo .abinha { border-radius: 0 10px 10px 0; border-left: 0;
+  border-right: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.abinha:hover { transform: translateX(-4px); }
+.abinhas.lado-esquerdo .abinha:hover { transform: translateX(4px); }
+.abinha span { display: block; margin: auto; max-height: 100%; writing-mode: vertical-rl; transform: rotate(180deg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#miniabas[data-miniaba-tipo="2.1"] .abinha, #miniabas[data-miniaba-tipo="2.2"] .abinha, #miniabas[data-miniaba-tipo="5"] .abinha {
+  --l: calc(var(--abinha-l) / 2); --a: calc(var(--abinha-a) / 2); font-size: .6rem;
+}
+#miniabas[data-miniaba-tipo="4"] .abinha, #miniabas[data-miniaba-tipo="7.2"] .abinha {
+  --l: calc(var(--abinha-l) / 2 * var(--abinha-fator-tipo4)); --a: calc(var(--abinha-a) / 2 * var(--abinha-fator-tipo4)); font-size: 0;
+}
+@keyframes abinha-chega { from { transform: translateX(100%); } }
+
+/* Botões discretos do canto inferior esquerdo (⚙ e 📖) */
+.cantinho { position: fixed; left: 12px; bottom: 12px; z-index: 45; display: flex; gap: 8px; }
+.cantinho button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+  color: var(--text); font-size: 1.05rem; cursor: pointer; opacity: .7; box-shadow: var(--shadow); transition: opacity .15s, transform .15s; }
+.cantinho button:hover, .cantinho button:focus-visible { opacity: 1; transform: translateY(-2px); }
+
+/* Palavra-chave com dúvida: semi-grifada + balão "i" */
+.kw { text-decoration: underline dotted color-mix(in srgb, var(--gold) 70%, transparent); text-underline-offset: 3px;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 16%, transparent) 62%); }
+.kw-i { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-left: 2px; padding: 0; vertical-align: super;
+  border: 0; border-radius: 50% 50% 50% 0; background: var(--gold); color: var(--accent-text); font: italic 700 9px/1 Georgia, serif; cursor: help; }
+.kw-i:hover, .kw-i:focus-visible { outline: none; background: var(--gold2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 40%, transparent); }
+.balao { position: fixed; z-index: 3000; max-width: 320px; padding: 10px 12px; border-radius: 10px; pointer-events: none;
+  background: var(--card2); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow: var(--shadow);
+  font-size: .86rem; line-height: 1.4; animation: pop .12s ease; }
+.balao b { display: block; margin-bottom: 3px; color: var(--gold2); }
+.balao small { display: block; margin-top: 6px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .miniaba, .abinha { transition: none; animation: none; }
+}
+@media (max-width: 700px) {
+  #miniabas { --abinha-l: 34px; --abinha-a: 110px; }
+  .cantinho { left: 8px; bottom: 10px; }
+}

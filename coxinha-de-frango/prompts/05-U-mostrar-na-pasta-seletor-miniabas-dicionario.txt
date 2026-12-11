@@ -1,0 +1,18 @@
+PROMPT 05 — USUÁRIO — Mostrar na pasta, seletor de pasta, Miniabas e Dicionário
+Ordem: 5º prompt · Origem: usuário · Aspecto: usabilidade (pastas) + sistema de miniabas + documentação interna
+Data: 2026-11-21 · Resultado: versão 1.1.0
+========================================================================================
+
+Texto do usuário:
+
+Boa. Agora você vai fazer:
+
+1. acrescentar um botão de "mostrar na pasta", podendo ser o próprio endereço da pasta como superlink para a pasta depois que o download é concluído
+2. Nas configurações onde escolhe o endereço de donwload do arquivo ter um botão de selecionar basta onde abre uma janela e o usuário pode ir navegando até a pasta. Manter poder só escrever o endereço.
+3. Dicionário e miniabas que vou mandar no prompt a seguir
+4.
+
+[Na mesma mensagem, o usuário colou o PROMPT-MESTRE das miniabas e do Dicionário. Ele está
+reproduzido na íntegra, em documento próprio, no arquivo:
+  05.1-U-prompt-mestre-miniabas-e-dicionario-v1.txt
+O item 4 veio vazio na mensagem original.]

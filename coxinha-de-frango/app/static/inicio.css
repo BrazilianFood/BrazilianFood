@@ -1,0 +1,94 @@
+/* Coxinha de Frango 🍗 — INÍCIO (dashboard), TRECHOS e nome/ícone clicável */
+
+/* Nome e ícone da aplicação: botão que leva ao Início */
+button.brand { border: 0; padding: 2px 4px; margin: 0; font: inherit; font-weight: 800; font-size: 1.15rem; cursor: pointer;
+  position: relative; border-radius: 10px; }
+button.brand:hover img { transform: rotate(-12deg) scale(1.06); }
+button.brand img { transition: transform .2s; }
+button.brand:focus-visible { outline: 2px solid var(--gold); }
+.brand-alerta { position: absolute; left: 26px; top: 0; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--err); box-shadow: 0 0 0 2px var(--bg); animation: pulsar 1.6s ease-in-out infinite; }
+@keyframes pulsar { 50% { transform: scale(1.3); opacity: .7; } }
+
+/* ---------- Dashboard ---------- */
+.painel-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 12px; }
+.painel-cab h2 { margin: 0; font-size: 1.4rem; }
+.painel-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.painel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+  min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.painel h3 { margin: 0; font-size: .95rem; color: var(--gold2); display: flex; align-items: center; gap: 8px; }
+.painel-largo { grid-column: span 2; }
+.ao-vivo { font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; color: var(--err); font-weight: 800; }
+.ao-vivo::before { content: "●"; margin-right: 4px; animation: pulsar 1.6s infinite; display: inline-block; }
+.painel-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.painel-numeros div { background: var(--bg2); border-radius: 10px; padding: 8px 10px; }
+.painel-numeros b { display: block; font-size: 1.25rem; color: var(--gold2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.painel-numeros span { font-size: .75rem; color: var(--muted); }
+#grafico-velocidade { width: 100%; height: 90px; display: block; background: var(--bg2); border-radius: 10px; }
+.agora-lista { display: flex; flex-direction: column; gap: 8px; }
+.agora-item .titulo { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .88rem; }
+.painel-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: .86rem; }
+.painel-dl dt { color: var(--muted); }
+.painel-dl dd { margin: 0; word-break: break-word; }
+.saude-lista, .atividade-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; }
+.saude-lista li { display: grid; grid-template-columns: 16px auto 1fr; gap: 8px; align-items: baseline; }
+.saude-lista small { color: var(--muted); text-align: right; }
+.saude-lista li.ok span { color: var(--ok); }
+.saude-lista li.ruim span { color: var(--warn); }
+.atividade-lista li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
+.atividade-lista .titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.disco-livre b { font-size: 1.2rem; color: var(--gold2); }
+.progress.grande { height: 14px; }
+.bib-recentes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.bib-mini { border: 0; padding: 0; background: none; color: var(--text); cursor: pointer; text-align: left; font: inherit; font-size: .72rem; }
+.bib-mini img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; display: block; background: var(--bg2); }
+.bib-mini span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; }
+.painel-acoes { display: flex; gap: 6px; }
+.notif-lista { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+.notif { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg2);
+  border-left: 3px solid var(--line); font-size: .85rem; }
+.notif p { margin: 3px 0 6px; }
+/* Quadrado fixo no topo: sem isso a célula do grid estica até a altura da notificação e a
+   ampulheta (.spin) gira em torno do centro desse retângulo alto — um círculo grande demais. */
+.notif-icone { display: inline-flex; align-items: center; justify-content: center; align-self: start;
+  width: 22px; height: 22px; line-height: 1; transform-origin: 50% 50%; }
+.notif-trabalhando { border-left-color: var(--gold); }
+.notif-resolvido { border-left-color: var(--ok); }
+.notif-acao { border-left-color: var(--warn); }
+.notif-falhou { border-left-color: var(--err); }
+.notif-info { border-left-color: var(--info); }
+.notif-estado { margin: 0; font-size: .8rem; }
+@media (max-width: 720px) { .painel-largo { grid-column: auto; } }
+
+/* ---------- Trechos ---------- */
+.trechos { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 16px; }
+.trechos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.trechos-cab h3 { margin: 0; }
+.trechos-ajuda { margin: 4px 0 10px; font-size: .85rem; }
+.trechos-barra { position: relative; height: 46px; background: repeating-linear-gradient(90deg, var(--bg2) 0 9px, color-mix(in srgb, var(--line) 60%, var(--bg2)) 9px 10px);
+  border: 1px solid var(--line); border-radius: 10px; touch-action: none; user-select: none; }
+.trecho-faixa { position: absolute; top: 4px; bottom: 4px; min-width: 6px; border-radius: 7px; cursor: grab;
+  background: color-mix(in srgb, var(--cor) 35%, transparent); border: 2px solid var(--cor); }
+body.arrastando-trecho, body.arrastando-trecho .trecho-faixa { cursor: grabbing; }
+.trecho-num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 800; font-size: .8rem;
+  color: var(--text); text-shadow: 0 1px 2px rgba(0,0,0,.6); pointer-events: none; }
+.trecho-alca { position: absolute; top: -4px; bottom: -4px; width: 14px; border-radius: 5px; background: var(--cor); cursor: ew-resize;
+  box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.trecho-alca::after { content: ""; position: absolute; left: 5px; top: 30%; bottom: 30%; width: 4px;
+  border-left: 1px solid rgba(0,0,0,.45); border-right: 1px solid rgba(0,0,0,.45); }
+.trecho-alca.ini { left: -8px; }
+.trecho-alca.fim { right: -8px; }
+.trecho-alca:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.trechos-regua { position: relative; height: 18px; margin: 2px 8px 6px; font-size: .72rem; color: var(--muted); }
+.trechos-regua span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.trechos-regua span:first-child { transform: none; }
+.trechos-regua span:last-child { transform: translateX(-100%); }
+.trechos-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.trecho-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.trecho-bolinha { width: 22px; height: 22px; border-radius: 50%; background: var(--cor); color: #1b1206; font-weight: 800;
+  font-size: .75rem; display: grid; place-items: center; flex: none; }
+.trecho-tempo { width: 96px; font-family: ui-monospace, Consolas, monospace; text-align: center; padding: 6px 8px !important; }
+.trecho-dur { min-width: 60px; }
+.trechos-botoes { align-items: center; }
+.trechos-modo { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin-top: 8px; padding: 8px 12px;
+  background: color-mix(in srgb, var(--gold) 8%, var(--bg2)); border-radius: 10px; }

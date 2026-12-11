@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16120d">
+  <meta name="coxinha-versao" content="1.2.4">
+  <title>Coxinha de Frango</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/miniabas.css">
+  <link rel="stylesheet" href="/static/dicionario.css">
+  <link rel="stylesheet" href="/static/inicio.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="brand" id="brand-home" title="Início (painel)" aria-label="Ir para o início">
+      <img src="/static/icon.svg" alt="" width="34" height="34">
+      <span>Coxinha de Frango</span>
+      <span class="brand-alerta" id="brand-alerta" hidden title="Há notificações da autocorreção"></span>
+    </button>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="baixar">Baixar</button>
+      <button role="tab" data-tab="fila">Fila <span class="badge" id="queue-badge" hidden></span></button>
+      <button role="tab" data-tab="biblioteca">Biblioteca</button>
+      <button role="tab" data-tab="assinaturas">Assinaturas</button>
+      <button role="tab" data-tab="config">Configurações</button>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">◐</button>
+  </header>
+
+  <div id="alerta-versao" hidden></div>
+  <div id="global-alerts"></div>
+
+  <main>
+    <!-- ============ INÍCIO (dashboard) ============ -->
+    <section id="tab-inicio" class="tab-panel" hidden>
+      <div class="painel-cab">
+        <h2>Olá! 🍗</h2>
+        <span class="muted" id="painel-atualizado"></span>
+      </div>
+      <div class="painel-grade">
+        <article class="painel painel-largo" id="painel-agora">
+          <h3>⚡ Agora <span class="ao-vivo">ao vivo</span></h3>
+          <div class="painel-numeros" id="agora-numeros"></div>
+          <canvas id="grafico-velocidade" height="90" aria-label="Velocidade total de download nos últimos 2 minutos"></canvas>
+          <div id="agora-lista" class="agora-lista"></div>
+        </article>
+        <article class="painel" id="painel-notificacoes">
+          <h3>🔔 <span class="kw" data-dic="DIC-CON-0060">Autocorreção</span> e notificações</h3>
+          <div class="painel-acoes">
+            <button type="button" class="btn small" id="notif-tentar">↻ Tentar agora</button>
+            <button type="button" class="btn small ghost" id="notif-limpar">Limpar</button>
+          </div>
+          <div id="notif-lista" class="notif-lista"></div>
+        </article>
+        <article class="painel" id="painel-sessao">
+          <h3>🖥 Sessão</h3>
+          <dl id="sessao-dados" class="painel-dl"></dl>
+        </article>
+        <article class="painel" id="painel-saude">
+          <h3>🩺 Saúde do sistema</h3>
+          <ul id="saude-lista" class="saude-lista"></ul>
+        </article>
+        <article class="painel" id="painel-disco">
+          <h3>💾 Disco</h3>
+          <div id="disco-dados"></div>
+        </article>
+        <article class="painel" id="painel-biblioteca">
+          <h3>📚 Biblioteca</h3>
+          <div class="painel-numeros" id="bib-numeros"></div>
+          <div id="bib-recentes" class="bib-recentes"></div>
+        </article>
+        <article class="painel" id="painel-atividade">
+          <h3>🕘 Atividade recente</h3>
+          <ul id="atividade-lista" class="atividade-lista"></ul>
+        </article>
+        <article class="painel" id="painel-assinaturas">
+          <h3>🔁 Próximas verificações</h3>
+          <ul id="assin-lista" class="atividade-lista"></ul>
+        </article>
+        <article class="painel" id="painel-dicas">
+          <h3>💡 Dica</h3>
+          <p id="dica-texto"></p>
+          <button type="button" class="btn small ghost" id="dica-proxima">Outra dica →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ BAIXAR ============ -->
+    <section id="tab-baixar" class="tab-panel">
+      <form id="analyze-form" class="card url-card">
+        <label for="url-input" class="sr-only">URL do YouTube</label>
+        <input id="url-input" type="url" inputmode="url" autocomplete="off"
+               placeholder="Cole aqui a URL de um vídeo, playlist ou canal do YouTube" required>
+        <button type="submit" class="btn primary" id="analyze-btn">Analisar</button>
+      </form>
+
+      <div id="analysis"></div>
+
+      <div id="options-panel" class="card" hidden>
+        <div id="trechos-card" class="trechos" hidden>
+          <div class="trechos-cab">
+            <h3>✂️ <span class="kw" data-dic="DIC-CON-0061">Trechos</span></h3>
+            <span class="muted" id="trechos-resumo"></span>
+          </div>
+          <p class="muted trechos-ajuda">Arraste as bordas da seleção (ou digite os tempos) para baixar só uma parte do vídeo. Sem “corte preciso”, o corte é feito sem perda no quadro-chave mais próximo: cada trecho pode começar alguns segundos antes (até ~10 s).</p>
+          <div class="trechos-barra" id="trechos-barra"></div>
+          <div class="trechos-regua" id="trechos-regua"></div>
+          <div id="trechos-lista" class="trechos-lista"></div>
+          <div class="row wrap trechos-botoes">
+            <button type="button" class="btn small" id="trecho-add">➕ Adicionar trecho</button>
+            <button type="button" class="btn small ghost" id="trecho-reset">↺ Vídeo inteiro</button>
+            <label class="check"><input type="checkbox" id="trecho-preciso"> Corte preciso (recodifica os trechos — lento)</label>
+          </div>
+          <div id="trechos-modo" class="trechos-modo" hidden>
+            <span>Com vários trechos:</span>
+            <label class="check"><input type="radio" name="trechos-modo" value="separados" checked> Um arquivo por trecho</label>
+            <label class="check"><input type="radio" name="trechos-modo" value="unico"> Tudo num único arquivo</label>
+          </div>
+        </div>
+
+        <h3>Qualidade</h3>
+        <div class="presets" id="presets">
+          <label class="preset"><input type="radio" name="quality" value="best"><b>Máxima qualidade</b><small>8K/4K/<span class="kw" data-dic="DIC-CON-0035">HDR</span>/60fps quando houver</small></label>
+          <label class="preset"><input type="radio" name="quality" value="compatible"><b>Máxima compatível</b><small><span class="kw" data-dic="DIC-CON-0033">H.264</span> + AAC em MP4, toca em tudo</small></label>
+          <label class="preset"><input type="radio" name="quality" value="4320"><b>Até 8K</b><small>4320p</small></label>
+          <label class="preset"><input type="radio" name="quality" value="2160"><b>Até 4K</b><small>2160p</small></label>
+          <label class="preset"><input type="radio" name="quality" value="1440"><b>Até 1440p</b><small>QHD</small></label>
+          <label class="preset"><input type="radio" name="quality" value="1080"><b>Até 1080p</b><small>Full HD</small></label>
+          <label class="preset"><input type="radio" name="quality" value="720"><b>Até 720p</b><small>HD</small></label>
+          <label class="preset"><input type="radio" name="quality" value="480"><b>Até 480p</b><small>economia</small></label>
+          <label class="preset"><input type="radio" name="quality" value="audio"><b>Somente áudio</b><small>Opus/M4A, MP3 ou FLAC</small></label>
+          <label class="preset" id="preset-advanced"><input type="radio" name="quality" value="advanced"><b><span class="kw" data-dic="DIC-COM-0003">Avançado</span></b><small>escolher formatos</small></label>
+        </div>
+
+        <div class="row wrap">
+          <label class="field" id="container-field"><span><span class="kw" data-dic="DIC-CON-0030">Contêiner</span></span>
+            <select id="opt-container">
+              <option value="auto">Automático (MKV; MP4 no modo compatível)</option>
+              <option value="mkv">MKV</option>
+              <option value="mp4">MP4</option>
+            </select>
+          </label>
+          <label class="field" id="audio-field" hidden>Formato de áudio
+            <select id="opt-audio">
+              <option value="original">Original (Opus/M4A, sem perdas extras)</option>
+              <option value="mp3">MP3 320 kbps</option>
+              <option value="flac">FLAC</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="advanced-table" hidden></div>
+        <div id="compat-warnings"></div>
+
+        <details class="extras" id="extras">
+          <summary>Opções extras</summary>
+          <div class="grid2">
+            <fieldset>
+              <legend>Legendas</legend>
+              <label class="check"><input type="checkbox" id="opt-subs"> Legendas manuais</label>
+              <label class="check"><input type="checkbox" id="opt-autosubs"> Legendas automáticas</label>
+              <label class="field">Idiomas (separados por vírgula)
+                <input type="text" id="opt-sublangs" value="pt,en">
+              </label>
+              <label class="field">Modo
+                <select id="opt-submode">
+                  <option value="embed">Embutir no arquivo</option>
+                  <option value="file">Salvar arquivo separado</option>
+                  <option value="both">Embutir e salvar</option>
+                </select>
+              </label>
+              <label class="field">Formato do arquivo
+                <select id="opt-subfmt"><option value="srt">.srt</option><option value="vtt">.vtt</option></select>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Arquivo</legend>
+              <label class="check"><input type="checkbox" id="opt-thumb"> Embutir miniatura como capa</label>
+              <label class="check"><input type="checkbox" id="opt-meta"> Embutir metadados e capítulos</label>
+              <label class="check"><input type="checkbox" id="opt-infojson"> Salvar JSON de informações</label>
+              <label class="check"><input type="checkbox" id="opt-recode"> Recodificar para MP4/H.264 (lento, perde qualidade)</label>
+              <label class="check"><input type="checkbox" id="opt-force"> Baixar de novo mesmo se já baixado (<span class="kw" data-dic="DIC-CON-0040">archive</span>; substitui o arquivo)</label>
+              <label class="field"><span><span class="kw" data-dic="DIC-CON-0042">Nome do arquivo</span></span>
+                <input type="text" id="opt-template" placeholder="{canal}/{data_publicacao} - {titulo} [{id}].{ext}">
+              </label>
+              <small class="muted">Campos: {canal} {data_publicacao} {ano} {titulo} {id} {ext} {playlist} {indice} {resolucao} {fps}</small>
+            </fieldset>
+          </div>
+        </details>
+
+        <div class="field destino-baixar">
+          <label for="opt-pasta">Salvar em</label>
+          <div class="input-with-btn">
+            <input type="text" id="opt-pasta" spellcheck="false" placeholder="Pasta de destino das Configurações">
+            <button type="button" class="btn" id="opt-pasta-btn">📁 Selecionar…</button>
+            <button type="button" class="btn ghost" id="opt-pasta-padrao" title="Voltar para a pasta das Configurações" hidden>↺ Padrão</button>
+          </div>
+          <small class="muted" id="opt-pasta-info">Só para este download — a pasta padrão continua a das Configurações.</small>
+        </div>
+
+        <div class="actions">
+          <span id="selection-info" class="muted"></span>
+          <button class="btn primary big" id="download-btn">🍗 Baixar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FILA ============ -->
+    <section id="tab-fila" class="tab-panel" hidden>
+      <div class="toolbar">
+        <div class="filters" id="queue-filters">
+          <button class="chip active" data-filter="">Todas</button>
+          <button class="chip" data-filter="ativas">Ativas</button>
+          <button class="chip" data-filter="concluido">Concluídas</button>
+          <button class="chip" data-filter="erro">Erros</button>
+        </div>
+        <button class="btn ghost" id="clear-finished">Limpar finalizadas</button>
+      </div>
+      <div id="queue-list" class="job-list"></div>
+    </section>
+
+    <!-- ============ BIBLIOTECA ============ -->
+    <section id="tab-biblioteca" class="tab-panel" hidden>
+      <div id="library-stats" class="stats"></div>
+      <form id="library-filters" class="card filters-form">
+        <input type="search" id="lib-q" placeholder="Buscar por título, canal ou ID">
+        <select id="lib-channel"><option value="">Todos os canais</option></select>
+        <select id="lib-res">
+          <option value="">Qualquer resolução</option>
+          <option value="4320-">8K</option><option value="2160-4319">4K</option>
+          <option value="1440-2159">1440p</option><option value="1080-1439">1080p</option>
+          <option value="720-1079">720p</option><option value="-719">Abaixo de 720p</option>
+        </select>
+        <select id="lib-media"><option value="">Vídeo e áudio</option><option value="video">Só vídeo</option><option value="audio">Só áudio</option></select>
+        <label class="inline">De <input type="date" id="lib-from"></label>
+        <label class="inline">Até <input type="date" id="lib-to"></label>
+        <select id="lib-sort">
+          <option value="recent">Baixados recentemente</option><option value="published">Publicação</option>
+          <option value="title">Título</option><option value="size">Tamanho</option><option value="oldest">Mais antigos</option>
+        </select>
+      </form>
+      <div id="library-list" class="lib-grid"></div>
+      <div class="center"><button class="btn ghost" id="lib-more" hidden>Carregar mais</button></div>
+      <details class="card" id="channel-stats"><summary>Espaço ocupado por canal</summary><div id="channel-table"></div></details>
+    </section>
+
+    <!-- ============ ASSINATURAS ============ -->
+    <section id="tab-assinaturas" class="tab-panel" hidden>
+      <form id="sub-form" class="card">
+        <h3>Nova assinatura</h3>
+        <p class="muted"><span class="kw" data-dic="DIC-CON-0041">Assinaturas</span>: canais ou playlists verificados periodicamente; só vídeos novos são baixados (nunca o mesmo vídeo duas vezes).</p>
+        <div class="row wrap">
+          <input type="url" id="sub-url" placeholder="URL do canal (ex.: youtube.com/@canal) ou da playlist" required class="grow">
+          <label class="field">A cada
+            <select id="sub-interval">
+              <option value="1">1 hora</option><option value="3">3 horas</option><option value="6" selected>6 horas</option>
+              <option value="12">12 horas</option><option value="24">1 dia</option><option value="168">1 semana</option>
+            </select>
+          </label>
+          <label class="field">Qualidade
+            <select id="sub-quality">
+              <option value="best">Máxima</option><option value="compatible">Máxima compatível</option>
+              <option value="2160">Até 4K</option><option value="1440">Até 1440p</option><option value="1080">Até 1080p</option>
+              <option value="720">Até 720p</option><option value="audio">Somente áudio</option>
+            </select>
+          </label>
+          <label class="field">Verificar
+            <select id="sub-limit">
+              <option value="0">Todos os vídeos</option><option value="30">Últimos 30</option><option value="100">Últimos 100</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="sub-onlynew"> Ignorar os vídeos que já existem hoje (baixar só os publicados daqui em diante)</label>
+        <div class="actions"><button class="btn primary">Adicionar</button></div>
+      </form>
+      <div id="sub-list" class="sub-list"></div>
+    </section>
+
+    <!-- ============ CONFIGURAÇÕES ============ -->
+    <section id="tab-config" class="tab-panel" hidden>
+      <div class="card" id="system-status"></div>
+      <form id="settings-form" class="card">
+        <h3>Downloads</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="download-dir-input">Pasta de destino</label>
+            <div class="input-with-btn">
+              <input type="text" name="download_dir" id="download-dir-input" spellcheck="false">
+              <button type="button" class="btn" id="pick-folder">📁 Selecionar…</button>
+            </div>
+          </div>
+          <label class="field">Nome do arquivo <input type="text" name="filename_template"></label>
+          <label class="field">Qualidade padrão
+            <select name="default_quality">
+              <option value="best">Máxima qualidade</option><option value="compatible">Máxima compatível</option>
+              <option value="4320">Até 8K</option><option value="2160">Até 4K</option><option value="1440">Até 1440p</option>
+              <option value="1080">Até 1080p</option><option value="720">Até 720p</option><option value="480">Até 480p</option>
+              <option value="audio">Somente áudio</option>
+            </select>
+          </label>
+          <label class="field">Contêiner padrão
+            <select name="default_container"><option value="auto">Automático</option><option value="mkv">MKV</option><option value="mp4">MP4</option></select>
+          </label>
+          <label class="field">Áudio padrão (modo somente áudio)
+            <select name="default_audio_format"><option value="original">Original</option><option value="mp3">MP3 320</option><option value="flac">FLAC</option></select>
+          </label>
+          <label class="field">Idiomas de legenda <input type="text" name="subtitle_langs"></label>
+          <label class="field"><span><span class="kw" data-dic="DIC-CFG-0004">Downloads simultâneos</span></span> <input type="number" name="concurrency" min="1" max="8"></label>
+          <label class="field"><span><span class="kw" data-dic="DIC-CFG-0005">Limite de velocidade</span> (ex.: 5M, 500K; vazio = sem limite)</span> <input type="text" name="rate_limit"></label>
+          <label class="field">Tentativas automáticas em erro de rede <input type="number" name="max_retries" min="0" max="10"></label>
+          <label class="field"><span>Ler <span class="kw" data-dic="DIC-CFG-0033">cookies do navegador</span> (com sua autorização)</span>
+            <select name="cookies_navegador">
+              <option value="">Não (padrão)</option><option value="auto">Sim — detectar o navegador</option>
+              <option value="firefox">Firefox</option><option value="edge">Edge</option><option value="chrome">Chrome</option>
+              <option value="brave">Brave</option><option value="opera">Opera</option><option value="vivaldi">Vivaldi</option>
+            </select></label>
+          <label class="field"><span><span class="kw" data-dic="DIC-CFG-0034">Proxy</span> (opcional, ex.: socks5://host:porta)</span> <input type="text" name="proxy" spellcheck="false"></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="embed_thumbnail"> Embutir miniatura</label>
+          <label class="check"><input type="checkbox" name="embed_metadata"> Embutir metadados</label>
+          <label class="check"><input type="checkbox" name="write_info_json"> Salvar JSON de informações</label>
+          <label class="check"><input type="checkbox" name="verify_integrity"> Verificar <span class="kw" data-dic="DIC-CON-0043">integridade</span> com ffprobe</label>
+          <label class="check"><input type="checkbox" name="check_ytdlp_update"> Procurar nova versão do yt-dlp ao iniciar</label>
+        </div>
+        <div class="actions"><button class="btn primary">Salvar configurações</button></div>
+      </form>
+
+
+      <div class="card" id="miniabas-config">
+        <h3><span class="kw" data-dic="DIC-CON-0001">Miniabas</span> e animações</h3>
+        <p class="muted">Preferências deste navegador para os painéis laterais (como o Dicionário 📖).</p>
+        <div class="grid2">
+          <label class="field">Animação de abrir <select data-mcfg="animAbrir" id="mcfg-abrir"></select></label>
+          <label class="field">Animação de minimizar <select data-mcfg="animMinimizar" id="mcfg-minimizar"></select></label>
+          <label class="field">Animação de maximizar <select data-mcfg="animMaximizar" id="mcfg-maximizar"></select></label>
+          <label class="field">Animação de fechar <select data-mcfg="animFechar" id="mcfg-fechar"></select></label>
+          <label class="field"><span>Lado das <span class="kw" data-dic="DIC-CON-0002">abinhas</span> com miniaba maximizada</span>
+            <select data-mcfg="ladoAbinhasMax" id="mcfg-lado"><option value="direita">Direita (padrão)</option><option value="esquerda">Esquerda</option></select></label>
+          <label class="field">Ao maximizar, as outras miniabas abertas
+            <select data-mcfg="outrasAoMaximizar" id="mcfg-outras"><option value="manter">Continuam abertas (padrão)</option><option value="minimizar">São minimizadas</option></select></label>
+          <label class="field">Miniaba recém-minimizada vai para
+            <select data-mcfg="posicaoNovaAbinha" id="mcfg-posicao"><option value="topo">O topo da pilha (padrão)</option><option value="base">A parte mais baixa da pilha</option></select></label>
+          <label class="field">No Dicionário, menus, índices e resultados
+            <select data-mcfg="navegacaoDicionario" id="mcfg-navegacao"><option value="mesma">Navegam na mesma miniaba (padrão)</option><option value="nova">Abrem cada um numa miniaba própria</option></select></label>
+          <label class="field">Limite de miniabas abertas
+            <select data-mcfg="limiteManual" id="mcfg-limite"><option value="0">Automático (pela largura da janela)</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+        </div>
+        <div class="actions"><button type="button" class="btn ghost" id="mcfg-testar">📖 Abrir uma miniaba para testar</button></div>
+      </div>
+      <div class="card">
+        <h3><span class="kw" data-dic="DIC-CON-0044">Cookies</span> da sua conta</h3>
+        <p class="muted">Para baixar seus vídeos privados/não listados e conteúdo com restrição de idade. Exporte o
+          <code>cookies.txt</code> do navegador (veja o README) e envie aqui. Ele fica só nesta máquina, em <code>data/cookies.txt</code>.</p>
+        <div class="row wrap">
+          <span id="cookie-status" class="pill"></span>
+          <label class="check"><input type="checkbox" id="use-cookies"> Usar cookies</label>
+          <label class="btn ghost file-btn">Enviar cookies.txt<input type="file" id="cookie-file" accept=".txt,text/plain" hidden></label>
+          <button class="btn danger ghost" id="cookie-delete" type="button">Apagar cookies</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="player">
+    <div class="player-head"><span id="player-title"></span><button class="icon-btn" id="player-close" aria-label="Fechar">✕</button></div>
+    <div id="player-body"></div>
+  </dialog>
+
+  <dialog id="folder-picker" aria-labelledby="fp-title">
+    <div class="player-head"><span id="fp-title">📁 Escolher pasta de destino</span><button class="icon-btn" id="fp-close" aria-label="Fechar">✕</button></div>
+    <div class="fp-body">
+      <form class="fp-path" id="fp-path-form">
+        <button type="button" class="btn small" id="fp-up" title="Pasta acima">⬆</button>
+        <input type="text" id="fp-path" spellcheck="false" aria-label="Caminho atual">
+        <button class="btn small" title="Ir para este caminho">Ir</button>
+      </form>
+      <div class="fp-roots" id="fp-roots"></div>
+      <div class="fp-list" id="fp-list" role="listbox" aria-label="Subpastas"></div>
+      <div class="fp-actions">
+        <button type="button" class="btn small ghost" id="fp-new">➕ Nova pasta</button>
+        <button type="button" class="btn small ghost" id="fp-native" title="Abrir a janela de seleção do próprio sistema">📂 Janela do sistema</button>
+        <span class="grow"></span>
+        <button type="button" class="btn ghost" id="fp-cancel">Cancelar</button>
+        <button type="button" class="btn primary" id="fp-ok">Usar esta pasta</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="login">
+    <form id="login-form">
+      <img src="/static/icon.svg" alt="" width="64" height="64">
+      <h2>Coxinha de Frango</h2>
+      <p class="muted">Digite a senha para acessar pela rede.</p>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+      <button class="btn primary">Entrar</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Miniabas (painéis laterais) e pilha de abinhas — ver Dicionário › Sistema de Miniabas -->
+  <div id="miniabas" data-miniaba-tipo="0" data-miniaba-tipos="0">
+    <div class="miniabas-camada"></div>
+    <div class="abinhas" aria-label="Miniabas minimizadas"></div>
+  </div>
+
+  <!-- Botões discretos do canto inferior esquerdo -->
+  <div class="cantinho">
+    <button type="button" id="btn-config" title="Configurações" aria-label="Abrir as Configurações">⚙</button>
+    <button type="button" id="btn-dicionario" title="Dicionário" aria-label="Abrir o Dicionário">📖</button>
+  </div>
+
+  <script src="/static/miniabas.js"></script>
+  <script src="/static/dicionario.js"></script>
+  <script src="/static/trechos.js"></script>
+  <script src="/static/inicio.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

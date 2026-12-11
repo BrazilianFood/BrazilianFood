@@ -1,0 +1,21 @@
+PROMPT 02.1 — ASSISTENTE (prompt interno) — Plano de testes com ffmpeg
+Ordem: derivado do prompt 02 · Origem: assistente · Aspecto: testes reais e correções
+Data: 2026-11-21
+========================================================================================
+
+Instale o ffmpeg com "winget install Gyan.FFmpeg" (o PATH do processo atual não muda: adicionar a
+pasta bin manualmente nos testes) e teste de verdade:
+
+1. Máxima qualidade com legendas (embutidas e .srt), capa, metadados e info.json → conferir com
+   ffprobe: codecs, faixa de legenda, anexo da capa, capítulos, tags.
+2. Somente áudio MP3 320 e FLAC; modo compatível MP4 (H.264 + AAC).
+3. Vídeo 4K 60 fps HDR: a análise deve mostrar 3840x2160 HDR10; baixar com limite de 480p e
+   confirmar que HDR e 60 fps são preservados.
+4. Verificação de integridade: truncar um arquivo e confirmar que é REPROVADO. (Achado: MKV/MP4
+   truncados mantêm a duração no cabeçalho → acrescentar checagem do último pacote real com
+   ffprobe -read_intervals 99999999% lendo até o fim, sem decodificar.)
+5. Pela interface: progresso ao vivo, pausar (o .part fica), retomar (continua do .part),
+   reprodução no navegador.
+6. Corrigir o que aparecer: nomes das etapas de pós-processamento sem o prefixo FFmpeg; progresso
+   perdido ao pausar; etapas "before_dl" aparecendo como "processando 100%"; "forçar" deve
+   substituir o arquivo existente; aviso de impersonation (instalar curl-cffi).

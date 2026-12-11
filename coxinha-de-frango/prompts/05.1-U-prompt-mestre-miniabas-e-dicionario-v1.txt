@@ -1,0 +1,189 @@
+PROMPT 05.1 — USUÁRIO — PROMPT-MESTRE: Sistema de Miniabas + Dicionário (versão 1)
+Ordem: contido no 5º prompt (documento próprio, conforme pedido no prompt 06, item 0.BONUS)
+Origem: usuário · Aspecto: miniabas (painéis laterais), Dicionário (documentação interna), configurações
+Data: 2026-11-21 · Resultado: versão 1.1.0
+Versões deste prompt: v1 (este arquivo). Na versão 1.2.0 o usuário pediu que miniabas abertas
+apareçam POR CIMA de uma maximizada; este prompt não diz nada sobre a sobreposição (só que a
+maximizada "ocupa o tamanho total da janela"), por isso, seguindo a regra 5.1.1 do prompt 06,
+NÃO foi criada uma v2.
+========================================================================================
+
+# PROMPT-MESTRE — SISTEMA DE MINIABAS + DICIONÁRIO DA APLICAÇÃO
+
+> **Instrução ao assistente de desenvolvimento:** inclua na aplicação que estamos desenvolvendo o sistema completo descrito abaixo. Ele é composto por dois conceitos que trabalham juntos: as **MINIABAS** (painéis laterais) e o **DICIONÁRIO** (documentação interna completa da aplicação, exibida dentro das miniabas). Siga a especificação à risca. Onde houver detalhe de implementação não definido, escolha a solução mais robusta e documente a escolha no próprio Dicionário. Adapte à stack da aplicação atual, mantendo o comportamento idêntico.
+
+---
+
+## PARTE A — GLOSSÁRIO DE TERMOS (usar sempre estes nomes no código e na documentação)
+
+| Termo | Definição |
+|---|---|
+| **Janela principal** | A área da aplicação propriamente dita (o conteúdo central). |
+| **Miniaba** | Painel lateral retangular, comprido, de altura total ("do teto ao chão"), que abre à direita da janela. |
+| **Abinha** | Marcador retangular vertical (altura > largura, como um marcador de livro) preso na borda direita da janela, que representa uma miniaba **minimizada**. (Nome antigo: "barbatana" — não usar mais.) |
+| **Lombada** | Faixa estreita (mesma altura, 1/3 da largura da miniaba) que sobra visível de uma miniaba quando outra é aberta *por navegação* sobre ela (ver C.6). |
+| **Barra superior da miniaba** | Faixa no topo de cada miniaba; é a área de arrasto e contém os três botões de ação. |
+| **Pilha de abinhas** | Conjunto vertical de abinhas na lateral. |
+| **Página Padrão** | Modelo único de página usado em todas as entradas do Dicionário. |
+
+---
+
+## PARTE B — ESTADOS E TIPOS
+
+### B.1 Estados de uma miniaba (individual)
+- **Estado 0 — Fechada:** a miniaba que existia foi encerrada (deixa de existir; sem abinha).
+- **Estado 1 — Aberta:** visível, mostrando seu conteúdo no tamanho padrão.
+- **Estado 2 — Minimizada:** existe, mas está recolhida; representada por uma abinha.
+- **Estado 3 — Maximizada:** ocupa o tamanho total da janela.
+
+### B.2 Tipos (configuração global do conjunto de miniabas na janela)
+- **Tipo 0:** nenhuma miniaba aberta, minimizada ou maximizada.
+- **Tipo 1:** uma única miniaba aberta.
+- **Tipo 2:** todas as miniabas existentes estão minimizadas (nenhuma aberta).
+  - **Tipo 2.1:** todas minimizadas com a pilha de abinhas **na direita** (padrão).
+  - **Tipo 2.2:** todas minimizadas com a pilha de abinhas **na esquerda** (possível quando há miniaba maximizada e o usuário configurou abinhas à esquerda — ver E).
+- **Tipo 3:** duas ou mais miniabas abertas simultaneamente.
+- **Tipo 4:** uma ou mais miniabas abertas **e** outras minimizadas.
+- **Tipo 5:** duas ou mais miniabas minimizadas (pilha com várias abinhas).
+- **Tipo 6:** uma miniaba maximizada.
+- **Tipo 7:** várias miniabas abertas até o limite de largura da janela.
+  - **Tipo 7.1:** sem miniabas minimizadas.
+  - **Tipo 7.2:** com miniabas minimizadas.
+
+> Implementar um **gerenciador central de miniabas** (ex.: `MiniabaManager`) que guarda a lista de miniabas, seus estados e a ordem, e calcula o Tipo atual a cada mudança. Prioridade para resolver o Tipo quando mais de um se aplica: 6 → 7.x → 4 → 3 → 1 → 5/2.x → 0. O Tipo atual deve ser exposto (ex.: atributo `data-miniaba-tipo` no container) para que o CSS e o tamanho das abinhas reajam a ele.
+
+---
+
+## PARTE C — A MINIABA
+
+### C.1 Forma e posição
+1. Retângulo comprido, altura total da janela (do topo à base), aberto **à direita**.
+2. Largura: no desktop, quando a aplicação principal é centralizada e sobram margens vazias nas laterais, a miniaba ocupa **90% da margem vazia da direita**, sem tapar nada da aplicação principal. Referência de tamanho: cerca de **30% da largura da janela**.
+3. Em monitores menores, onde a margem não comporta a miniaba, ela **transborda** sobre o conteúdo principal (comportamento aceito).
+4. Cada miniaba é uma **instância independente**, com seu próprio conteúdo, estado e identificador único. **Nunca** compartilhar elementos/IDs de DOM entre miniabas (bug histórico: com várias abertas, o conteúdo aparecia em apenas uma).
+
+### C.2 Botões de ação (canto superior direito da barra superior)
+- Três botões circulares, cores sólidas, sem ícone, da esquerda para a direita: **AMARELO – VERDE – VERMELHO**.
+- Ao passar o mouse por cima, aparece no interior de cada um, respectivamente: **traço (–)**, **quadrado (□)**, **X (×)**.
+- **Amarelo (minimizar):** a miniaba é recolhida para uma **abinha** na lateral direita. O movimento é **exatamente o movimento de abertura revertido**, com a mesma duração, curva de aceleração (easing) e cadência.
+- **Verde (maximizar):** a "persiana" é puxada até ocupar a janela toda (Estado 3). O conteúdo da miniaba maximizada deve ficar **centralizado** na janela (bug histórico: o conteúdo ficava preso no canto esquerdo).
+- **Vermelho (fechar):** a miniaba faz um movimento de **subir** e desaparece (Estado 0). *Versão futura:* o simples gesto de "empurrar" a miniaba para cima será o comando de fechar — deixar a arquitetura preparada para isso.
+
+### C.3 Cursor (correção obrigatória — usar nomes técnicos CSS)
+- Barra superior (área de arrasto): `cursor: grab`; durante o arrasto: `cursor: grabbing`.
+- Botões de ação: `cursor: pointer` **imediatamente** ao entrar no botão, sem atraso e sem disputa com o `grab`.
+- Demais áreas: `cursor: default` (seta) ou `text` onde houver texto selecionável.
+- Implementação: os botões ficam num contêiner **fora da área de arrasto** (ou com área de clique própria e `pointer-events` corretos); o arrasto só inicia em `pointerdown` na região de arrasto e os botões fazem `stopPropagation`. Bug histórico: ao aproximar o cursor dos botões, ele ficava em "grab" e demorava a virar "pointer" — isso não pode ocorrer.
+
+### C.4 Animações (padrão + configuráveis)
+- **Abrir (padrão):** efeito de **persiana** puxada da direita para a esquerda, de uma vez só.
+- **Minimizar:** o reverso exato da abertura (mesma cadência).
+- **Maximizar:** a persiana continua sendo puxada até cobrir a janela.
+- **Fechar (padrão):** sobe e desaparece. Opção de efeito **"desintegrar"**: enquanto sobe, a miniaba vai desaparecendo **de baixo para cima** (máscara/gradiente de opacidade ou dissolução em partículas).
+- Todas as animações (abrir, minimizar, maximizar, fechar) devem ser **selecionáveis nas Configurações**, com várias opções cada (ex.: persiana, deslizar, fade, escala, mola suave; para fechar: subir, subir + desintegrar, semelhante ao minimizar, fade, etc.). As animações padrão devem ser suaves e agradáveis (easing bem escolhido, ~250–400 ms) e respeitar `prefers-reduced-motion`.
+
+### C.5 Múltiplas miniabas abertas
+1. Várias miniabas podem existir ao mesmo tempo.
+2. **Uma aberta:** ocupa o espaço vazio da direita, sem tapar a aplicação.
+3. **Duas ou mais abertas (não minimizadas):** cada nova miniaba toma o seu espaço, ficando **lado a lado** e avançando para a esquerda, **cobrindo cada vez mais a janela principal**, como um "cobertor" por cima. Esse é o comportamento esperado.
+4. **Limite:** cada janela tem um número máximo de miniabas abertas simultaneamente (calculado pela largura disponível ÷ largura da miniaba; cenário Tipo 7).
+5. **Ao atingir o limite e abrir uma nova:** a miniaba **mais à esquerda é minimizada automaticamente**, sua abinha vai para o **topo** da pilha de abinhas (se houver), e a nova miniaba abre **colada à direita da miniaba que fez a requisição**.
+6. **Reordenação:** miniabas abertas podem trocar de posição entre si segurando e arrastando pela barra superior (drag-and-drop com indicação visual do local de soltura).
+
+### C.6 Abertura por navegação (miniaba aberta a partir de outra)
+- Quando há uma miniaba aberta e outra é aberta **a partir dela** (ex.: clicar num link do Dicionário — ver D.7), a nova miniaba **sobrepõe inteiramente a atual, da direita para a esquerda**.
+- Da miniaba anterior sobra apenas uma **lombada**: faixa retangular com a **mesma altura** e **1/3 da largura**, na lateral **esquerda** da nova miniaba (na fronteira com a janela principal).
+- A anterior fica temporariamente minimizada nessa forma; clicar na lombada a traz de volta. Várias navegações em sequência empilham lombadas (como um histórico).
+
+### C.7 Abinhas
+1. Formato: retângulo vertical (altura > largura), como marcador de livro, preso à borda da janela.
+2. Com várias miniabas minimizadas, ficam várias abinhas na lateral, como vários marcadores de livro.
+3. **Ordem da pilha:** quanto mais antiga a abinha, mais **embaixo**; novas abinhas são sempre empilhadas **por cima** das antigas (padrão). Configuração opcional: a miniaba recém-minimizada vai para a **parte mais baixa** da pilha.
+4. Clicar numa abinha restaura a miniaba (animação de abertura).
+5. **Tamanhos (usar variáveis CSS):**
+   - Tamanho base: abinha padrão.
+   - **Tipo 2** (todas minimizadas): **1/4 da área base** — metade da altura e metade da largura.
+   - **Tipo 4** (abertas + minimizadas): **metade do tamanho da abinha do Tipo 2** (metade da área; deixar o fator ajustável em variável).
+6. Cada abinha mostra, ao passar o mouse, um rótulo/tooltip com o título da miniaba.
+
+---
+
+## PARTE D — O DICIONÁRIO
+
+### D.1 Propósito e abrangência
+1. A aplicação deve conter um **Dicionário completo e detalhado**, nos moldes da documentação de referência do **SAS** (software estatístico): referência formal, sistemática, com sintaxe, descrição, argumentos, detalhes, exemplos e itens relacionados.
+2. Deve explicar **absolutamente tudo** o que existe na aplicação e a própria aplicação: todas as classes, funções, métodos, variáveis/constantes relevantes, componentes de interface, estados, tipos, eventos, comportamentos, configurações, animações, atalhos, mensagens de erro, fluxos, arquivos e o próprio sistema de Miniabas e o próprio Dicionário.
+3. **Regra de completude:** não pode existir nada na aplicação que não esteja descrito no Dicionário.
+4. Toda explicação, da mais curta à mais detalhada, deve ser **completa**. Usar **palavras-chave com hiperlinks** para definições mais detalhadas, no estilo da Wikipédia.
+
+### D.2 Organização e catalogação
+1. Seguir as melhores práticas históricas de documentação e catalogação (classificação hierárquica, índice alfabético, índice por categoria, referências cruzadas "Ver também", identificadores estáveis).
+2. Cada entrada tem um **identificador único e estável** (ex.: `DIC-FUN-0042`), categoria, e a **localização exata no código** (arquivo / classe / função) que ela descreve.
+3. **Regra de manutenção (obrigatória em toda alteração):** sempre que o código mudar — função adicionada, removida, renomeada, comportamento alterado, qualquer mudança — a entrada correspondente do Dicionário deve ser **criada, atualizada ou marcada como removida no mesmo momento**, no lugar correto, e o histórico de versões da entrada atualizado. Ao final de cada tarefa de desenvolvimento, informar quais entradas do Dicionário foram afetadas.
+4. Recomenda-se gerar o Dicionário a partir de uma fonte estruturada (ex.: arquivo JSON/objeto de dados com todas as entradas), para facilitar busca, validação e atualização.
+
+### D.3 O Dicionário como "aplicação própria"
+- Embora faça parte da aplicação, o Dicionário funciona como uma **aplicação separada**: tem **menu próprio**, **barra de navegação** própria, **busca**, **índice** (alfabético e por categoria), navegação **voltar/avançar** e trilha de localização (breadcrumb).
+- Deve ser **navegável e lógico**.
+- É exibido dentro de miniabas.
+
+### D.4 Página Padrão
+Toda entrada usa o **mesmo modelo**. Seções (omitir só as que realmente não se aplicam):
+1. **Nome** + **ID** + **Categoria** (classe, função, componente, comportamento, configuração, conceito…)
+2. **Resumo** (uma frase)
+3. **Sintaxe / Assinatura** (quando aplicável)
+4. **Descrição detalhada** — o que é e como funciona
+5. **Argumentos / Parâmetros** e **Retorno**
+6. **Estados, eventos e comportamentos** relacionados
+7. **Exemplos** de uso
+8. **Detalhes e observações** (casos-limite, erros, decisões de projeto)
+9. **Localização no código**
+10. **Ver também** (links para entradas relacionadas)
+11. **Histórico de versões** da entrada
+
+### D.5 Palavras-chave com dúvida (marcador "i")
+- Palavras-chave que podem causar dúvida, em qualquer lugar da aplicação ou do Dicionário, ficam **semi-grifadas** (sublinhado sutil) e **parcialmente destacadas**, com um pequeno **"i" dentro de um balão** no final da palavra.
+- **Passar o mouse no "i":** aparece um **balão suspenso (tooltip)** com uma explicação breve.
+- **Clicar no "i":** abre uma **miniaba** com a **Página Padrão** da entrada correspondente (explicação detalhada).
+
+### D.6 Fluxogramas (dentro do Dicionário)
+- Criar **vários fluxogramas em diferentes níveis de abstração** (ex.: visão geral para o usuário → módulos → fluxo detalhado).
+- Obrigatório um **fluxograma técnico da execução do próprio programa**: inicialização, funções, chamadas, loops, eventos, estados e transições (incluindo o ciclo de vida das miniabas: Estados 0–3 e Tipos 0–7.2).
+- Os elementos dos fluxogramas devem ser clicáveis, levando à entrada do Dicionário correspondente. Manter os fluxogramas atualizados pela mesma regra de manutenção (D.2.3).
+
+### D.7 Navegação entre entradas
+- Estando numa Página Padrão e clicando no hiperlink de uma palavra-chave que leva à definição de outro componente, abre-se **uma nova miniaba no estilo de navegação (C.6)**: a nova cobre a atual e a atual vira uma **lombada** temporária à esquerda.
+
+---
+
+## PARTE E — BOTÕES GLOBAIS E CONFIGURAÇÕES
+
+### E.1 Botões discretos no canto inferior esquerdo
+- **Engrenagem (⚙):** abre as Configurações da aplicação.
+- **Livrinho (📖):** abre o Dicionário (numa miniaba).
+
+### E.2 Configurações relativas às miniabas (persistir as preferências do usuário)
+1. Animação de **abrir** (lista de opções; padrão: persiana).
+2. Animação de **minimizar** (padrão: reverso exato da abertura).
+3. Animação de **maximizar**.
+4. Animação de **fechar** (subir; subir + desintegrar de baixo para cima; semelhante ao minimizar; outras).
+5. **Lado das abinhas quando há miniaba maximizada:** direita (padrão) ou esquerda (gera Tipo 2.1 / 2.2).
+6. **Ao maximizar uma miniaba, as outras miniabas abertas:** continuam abertas **ou** são minimizadas automaticamente.
+7. **Posição da miniaba recém-minimizada na pilha:** topo (padrão) **ou** parte mais baixa.
+8. (Opcional) Limite manual de miniabas abertas por janela, sobrepondo o cálculo automático.
+
+Todas as configurações também devem ter sua entrada no Dicionário.
+
+---
+
+## PARTE F — CRITÉRIOS DE ACEITE (verificar antes de concluir)
+- [ ] Miniaba abre à direita com animação de persiana; ocupa a margem vazia sem tapar a aplicação em tela grande.
+- [ ] Botões amarelo/verde/vermelho, cores sólidas, ícones –/□/× só no hover; cursor `pointer` imediato nos botões, `grab`/`grabbing` na barra.
+- [ ] Minimizar = reverso exato da abertura; maximizar com conteúdo centralizado; fechar sobe e some (com opção de desintegrar).
+- [ ] Várias miniabas abertas, cada uma com seu próprio conteúdo; lado a lado cobrindo a janela; limite respeitado com auto-minimização da mais à esquerda.
+- [ ] Reordenação por arrasto funcionando.
+- [ ] Abinhas empilhadas (nova por cima), tamanhos corretos nos Tipos 2 e 4, lado configurável.
+- [ ] Navegação por link abre nova miniaba deixando lombada de 1/3 à esquerda.
+- [ ] Botões ⚙ e 📖 no canto inferior esquerdo.
+- [ ] Dicionário com menu, navegação, busca, índice, Página Padrão, marcadores "i" (tooltip + miniaba), fluxogramas em vários níveis e fluxograma técnico.
+- [ ] Nenhum item da aplicação sem entrada no Dicionário; entradas atualizadas conforme as mudanças desta tarefa.

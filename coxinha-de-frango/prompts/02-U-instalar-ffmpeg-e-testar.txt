@@ -1,0 +1,11 @@
+PROMPT 02 — USUÁRIO — Instalar o ffmpeg e testar o fluxo completo
+Ordem: 2º prompt · Origem: usuário (resposta a uma pergunta do assistente) · Aspecto: testes, dependências
+Data: 2026-11-21 · Resultado: versão 1.0.1 (correções encontradas nos testes)
+========================================================================================
+
+Contexto: o assistente perguntou “Quer que eu instale o ffmpeg com o winget e teste o fluxo
+completo?” e ofereceu os botões “Sim, instalar e testar” / “Eu mesmo instalo”.
+
+Texto do usuário (botão escolhido):
+
+Yes, install and test

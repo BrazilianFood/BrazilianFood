@@ -1,0 +1,33 @@
+PROMPT 09.1 — ASSISTENTE (prompt interno) — Diagnóstico e plano da versão 1.2.3
+Ordem: derivado do prompt 09 · Origem: assistente · Aspecto: bloqueio anti-robô, rotas de rede, cookies
+Data: 2026-11-21
+========================================================================================
+
+DIAGNÓSTICO (com medições, antes de mudar código)
+- Log: todas as estratégias falharam com “Sign in to confirm you’re not a bot”; cookies do Edge e do
+  Brave falharam com “Could not copy Chrome cookie database” (navegador aberto trava o arquivo) e os
+  do Chrome com “Failed to decrypt with DPAPI”.
+- Dezenas de “'Urllib3PercentREOverride' object has no attribute 'sub'”: a recarga do yt-dlp sem
+  reiniciar embrulhava de novo o ajuste que ele faz no urllib3 → requisições pelo requests quebradas.
+- Rede: o computador tem IPv6 do provedor (2803:…) e o Windows chega ao YouTube por ele; a VPN só
+  troca o IPv4. Por isso trocar de VPN não mudava nada para o YouTube.
+- Teste com o mesmo vídeo: padrão → bloqueado; IPv6 forçado → bloqueado; IPv4 forçado → 50 formatos.
+  ffmpeg (trechos) baixa normalmente o link obtido pela rota IPv4.
+
+PLANO
+1. ROTAS: estratégias “Rota IPv4” (source_address 0.0.0.0) e “Rota IPv6” (::) logo após a padrão;
+   os dois primeiros clientes alternativos também pela rota IPv4. A vencedora é lembrada.
+2. desfazer_patch_urllib3() antes de recarregar o yt-dlp.
+3. Cookies do navegador: ler com cookiefile = data/cookies_navegador.txt (o yt-dlp grava a cópia ao
+   fechar); estratégia “Cookies guardados do navegador” usa a cópia mesmo com o navegador aberto.
+   explicar_falha_cookies(): “feche o Edge” / “use Firefox ou cookies.txt”, com botão Tentar de novo.
+4. Mensagem de bloqueio cita as rotas e sugere trocar o servidor da VPN.
+5. Testes, Dicionário (regra de manutenção), README, versão 1.2.3; aplicar e retomar os downloads.
+
+COMPLEMENTO (1.2.4) — depois de reenfileirar o download cancelado
+- A rota IPv4 passou do bloqueio (info.json e miniatura gravados), mas o download ficou em
+  “Iniciando”: conexão em SYN_SENT para o servidor googlevideo indicado (sn-n25jxm-cnce), que não
+  aceita conexões IPv4 por esse caminho. O alternativo do parâmetro mn (sn-2obg05-j3) entregou 1 MB
+  em 0,6 s.
+- Plano: pós-processador before_dl em todo download testa (TCP 443, 4 s, pela rota em uso, cache de
+  10 min) o servidor de cada formato e troca pelo primeiro alternativo do mn que responder.
