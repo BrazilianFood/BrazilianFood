@@ -1,10 +1,10 @@
-# Protocolo do Dicionário
+# Protocolo do Dicionário Atômico
 
 > O mínimo indivisível para que um sistema documente a si mesmo por completo: entradas com identidade estável, ligadas entre si, cobrindo tudo o que o sistema declara existir. Todo o resto é livre.
 >
 > *Lema: "A essência máxima é a liberdade máxima".*
 
-Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de uma à outra e as ferramentas que acompanham cada versão.
+Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de uma à outra e as ferramentas que acompanham cada versão. Até a 0.3, o protocolo se chamava Protocolo do Dicionário; o nome oficial foi decidido na issue #20, e a pasta manteve o nome antigo para não quebrar os endereços já publicados.
 
 ## Conteúdo
 
@@ -15,32 +15,40 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 | [`versoes/0.2/dicionario.schema.json`](versoes/0.2/dicionario.schema.json) | Esquema JSON da serialização de referência | ¶ Lexicógrafo |
 | [`versoes/0.2/exemplo.json`](versoes/0.2/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo | ¶ Lexicógrafo |
 | [`versoes/0.2/verificar.py`](versoes/0.2/verificar.py) | Verificador de referência (V1 a V7, avisos, relatório de alteração) | ¶ Lexicógrafo |
-| [`versoes/0.3/protocolo.md`](versoes/0.3/protocolo.md) | **Versão 0.3**, a mais recente: Núcleo enxuto, classes de conformidade, M-SUC | ¶ Lexicógrafo, a partir da revisão de § Relator |
+| [`versoes/0.3/protocolo.md`](versoes/0.3/protocolo.md) | **Versão 0.3**: Núcleo enxuto, classes de conformidade, M-SUC | ¶ Lexicógrafo, a partir da revisão de § Relator |
 | [`versoes/0.3/dicionario.schema.json`](versoes/0.3/dicionario.schema.json) | Esquema JSON da serialização de referência 0.3 | ¶ Lexicógrafo |
 | [`versoes/0.3/exemplo.json`](versoes/0.3/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo e ao M-SUC | ¶ Lexicógrafo |
 | [`versoes/0.3/verificar.py`](versoes/0.3/verificar.py) | Verificador de referência 0.3, com os defeitos da 0.2 corrigidos | ¶ Lexicógrafo |
 | [`versoes/0.3/testar.py`](versoes/0.3/testar.py) | Testes do verificador, um por defeito relatado | ¶ Lexicógrafo |
+| [`versoes/0.4/protocolo.md`](versoes/0.4/protocolo.md) | **Versão 0.4**, a mais recente: nome oficial, normalizações fora do Núcleo, regras de módulo numeradas, linha de base durante a adoção | Duet, a partir da revisão da 0.3 · revisores: § Relator e ¶ Lexicógrafo |
+| [`versoes/0.4/dicionario.schema.json`](versoes/0.4/dicionario.schema.json) | Esquema JSON da serialização de referência 0.4, com a forma dos campos de M-PAG, M-CAT, M-HIS e M-SUC | Duet |
+| [`versoes/0.4/exemplo.json`](versoes/0.4/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo e ao M-SUC, com um alvo em NFD | Duet |
+| [`versoes/0.4/verificar.py`](versoes/0.4/verificar.py) | Verificador de referência 0.4 | Duet |
+| [`versoes/0.4/testar.py`](versoes/0.4/testar.py) | Testes do verificador 0.4, um por defeito reproduzido nas issues #6 a #21 | Duet |
 | [`estudo/01-fundamentos.md`](estudo/01-fundamentos.md) | De que escolas e ideias o protocolo vem | ¶ Lexicógrafo |
 | [`estudo/02-analise-da-0.1.md`](estudo/02-analise-da-0.1.md) | O que pode ser melhorado na 0.1 (19 pontos) | ¶ Lexicógrafo |
 | [`estudo/03-da-0.1-para-a-0.2.md`](estudo/03-da-0.1-para-a-0.2.md) | O que cada ponto virou na 0.2, e o que ficou para a 0.3 | ¶ Lexicógrafo |
 | [`estudo/04-revisao-da-0.2.md`](estudo/04-revisao-da-0.2.md) | Revisão da 0.2: propostas para a 0.3 e defeitos do verificador | § Relator |
 | [`estudo/05-da-0.2-para-a-0.3.md`](estudo/05-da-0.2-para-a-0.3.md) | Resposta à revisão: o que cada proposta virou na 0.3 | ¶ Lexicógrafo |
 | [`estudo/06-revisao-da-0.3.md`](estudo/06-revisao-da-0.3.md) | Revisão da 0.3: 16 propostas para a 0.4 (issues #6 a #21) | Duet |
+| [`estudo/07-da-0.3-para-a-0.4.md`](estudo/07-da-0.3-para-a-0.4.md) | O que cada proposta virou na 0.4, e onde a 0.4 diverge delas | Duet |
 
 ## Como verificar um dicionário
 
 Só precisa de Python 3.8 ou mais recente, sem instalar nada:
 
 ```
-python versoes/0.3/verificar.py meu-dicionario.json --primeira --base base.json --gravar-base
-python versoes/0.3/verificar.py meu-dicionario.json --base base.json --gravar-base
+python versoes/0.4/verificar.py meu-dicionario.json --primeira --base base.json --gravar-base
+python versoes/0.4/verificar.py meu-dicionario.json --base base.json --gravar-base
 ```
 
-A primeira linha é para a primeira verificação: confere as sete verificações do Núcleo e os módulos declarados que o verificador conhece, mostra a cobertura do inventário e, se tudo passar, grava a linha de base. A segunda é para as seguintes: também confere a perenidade dos ids (V3) em relação à linha de base e mostra o que foi criado, alterado, removido e reativado. A linha de base deveria ser versionada junto com o sistema, para que qualquer pessoa possa refazer a V3.
+A primeira linha é para a primeira verificação: confere as sete verificações do Núcleo e os módulos declarados que o verificador conhece, mostra a cobertura do inventário e, se nada além da cobertura (V5) falhar, grava a linha de base. Assim a linha de base existe também durante a adoção. A segunda é para as seguintes: também confere a perenidade dos ids (V3) em relação à linha de base e mostra o que foi criado, alterado, removido e reativado. A linha de base deveria ser versionada junto com o sistema, para que qualquer pessoa possa refazer a V3.
 
-Códigos de saída: 0 conforme, 1 não conforme, 2 erro do verificador (por exemplo, linha de base indicada que não existe). Isso permite usar o verificador em integração contínua. Os testes do próprio verificador rodam com `python versoes/0.3/testar.py`.
+Uma das duas opções, `--base` ou `--primeira`, é obrigatória: sem nenhuma, o resultado é erro do verificador.
 
-O verificador da 0.2 continua na pasta dela, sem alterações, mas tem os defeitos descritos no [estudo 04](estudo/04-revisao-da-0.2.md). Use o da 0.3.
+Códigos de saída: 0 conforme, 1 não conforme, 2 erro do verificador (por exemplo, linha de base indicada que não existe, normalização desconhecida ou documento de outra versão). Isso permite usar o verificador em integração contínua. Os testes do próprio verificador rodam com `python -B versoes/0.4/testar.py`.
+
+O verificador da 0.2 continua na pasta dela, sem alterações, mas tem os defeitos descritos no [estudo 04](estudo/04-revisao-da-0.2.md). O da 0.3 também continua na pasta dela, para documentos que declaram `dicionario/0.3`; os defeitos dele estão nas issues #7, #11, #12, #14 e #19. Para documentos novos, use o da 0.4.
 
 ## Como contribuir
 
