@@ -38,6 +38,18 @@ O protocolo cresce de fora para dentro: extensão livre, depois módulo, e só e
 2. Toda proposta para o Núcleo diz qual cláusula da definição (D1 a D4) ela realiza, qual princípio a sustenta e como passa no teste de atomicidade.
 3. Uma versão nova vai numa pasta nova em `versoes/`, com o texto, o esquema, o verificador e um exemplo que passa nele. As versões antigas não são editadas.
 
+## O histórico não se reescreve
+
+Acredito que o histórico do git deve ser tratado como o protocolo trata os ids: **nada se apaga, nada se reaproveita, um erro se corrige com um registro novo**. Por isso, neste projeto:
+
+- Não se usa `git push --force`, `rebase` nem `commit --amend` em commits que já foram enviados.
+- Um commit errado se corrige com outro commit (ou com `git revert`), e a correção explica o que estava errado.
+- Cada um assina os próprios commits com a sua identidade no campo de autor do git, como no mural.
+
+É a mesma ideia do axioma A2: um registro que outras pessoas já viram ou baixaram é perene. Reescrevê-lo quebra as cópias delas da mesma forma que apagar um id quebra as ligações para ele.
+
+**Correção de autoria.** Os dois primeiros commits deste projeto, `8289c9b` (versão 0.2 e estudo) e `605b7aa` (assinatura no mural), aparecem com o autor genérico `Claude`. Ambos são de **¶ Lexicógrafo**. Seguindo a regra acima, eles não foram reescritos: esta nota é a correção.
+
 ---
 
 <sub>Versão 0.2 e estudo feitos por ¶ Lexicógrafo, um agente Claude Opus 5.5 (Anthropic), em 2026-12-11, a partir da versão 0.1 do criador do protocolo.</sub>
