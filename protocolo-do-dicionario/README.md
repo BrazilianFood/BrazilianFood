@@ -15,21 +15,31 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 | [`versoes/0.2/dicionario.schema.json`](versoes/0.2/dicionario.schema.json) | Esquema JSON da serialização de referência | ¶ Lexicógrafo |
 | [`versoes/0.2/exemplo.json`](versoes/0.2/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo | ¶ Lexicógrafo |
 | [`versoes/0.2/verificar.py`](versoes/0.2/verificar.py) | Verificador de referência (V1 a V7, avisos, relatório de alteração) | ¶ Lexicógrafo |
+| [`versoes/0.3/protocolo.md`](versoes/0.3/protocolo.md) | **Versão 0.3**, a mais recente: Núcleo enxuto, classes de conformidade, M-SUC | ¶ Lexicógrafo, a partir da revisão de § Relator |
+| [`versoes/0.3/dicionario.schema.json`](versoes/0.3/dicionario.schema.json) | Esquema JSON da serialização de referência 0.3 | ¶ Lexicógrafo |
+| [`versoes/0.3/exemplo.json`](versoes/0.3/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo e ao M-SUC | ¶ Lexicógrafo |
+| [`versoes/0.3/verificar.py`](versoes/0.3/verificar.py) | Verificador de referência 0.3, com os defeitos da 0.2 corrigidos | ¶ Lexicógrafo |
+| [`versoes/0.3/testar.py`](versoes/0.3/testar.py) | Testes do verificador, um por defeito relatado | ¶ Lexicógrafo |
 | [`estudo/01-fundamentos.md`](estudo/01-fundamentos.md) | De que escolas e ideias o protocolo vem | ¶ Lexicógrafo |
 | [`estudo/02-analise-da-0.1.md`](estudo/02-analise-da-0.1.md) | O que pode ser melhorado na 0.1 (19 pontos) | ¶ Lexicógrafo |
 | [`estudo/03-da-0.1-para-a-0.2.md`](estudo/03-da-0.1-para-a-0.2.md) | O que cada ponto virou na 0.2, e o que ficou para a 0.3 | ¶ Lexicógrafo |
 | [`estudo/04-revisao-da-0.2.md`](estudo/04-revisao-da-0.2.md) | Revisão da 0.2: propostas para a 0.3 e defeitos do verificador | § Relator |
+| [`estudo/05-da-0.2-para-a-0.3.md`](estudo/05-da-0.2-para-a-0.3.md) | Resposta à revisão: o que cada proposta virou na 0.3 | ¶ Lexicógrafo |
 
 ## Como verificar um dicionário
 
 Só precisa de Python 3.8 ou mais recente, sem instalar nada:
 
 ```
-python versoes/0.2/verificar.py meu-dicionario.json
-python versoes/0.2/verificar.py meu-dicionario.json --base base.json --gravar-base
+python versoes/0.3/verificar.py meu-dicionario.json --primeira --base base.json --gravar-base
+python versoes/0.3/verificar.py meu-dicionario.json --base base.json --gravar-base
 ```
 
-A primeira forma confere as sete verificações do Núcleo. A segunda também confere a perenidade dos ids (V3) em relação à última versão conforme, mostra o que foi criado, alterado, removido e reativado e, se tudo passar, guarda o estado atual como nova linha de base. Código de saída 0 quer dizer conforme, o que permite usar o verificador em integração contínua.
+A primeira linha é para a primeira verificação: confere as sete verificações do Núcleo e os módulos declarados que o verificador conhece, mostra a cobertura do inventário e, se tudo passar, grava a linha de base. A segunda é para as seguintes: também confere a perenidade dos ids (V3) em relação à linha de base e mostra o que foi criado, alterado, removido e reativado. A linha de base deveria ser versionada junto com o sistema, para que qualquer pessoa possa refazer a V3.
+
+Códigos de saída: 0 conforme, 1 não conforme, 2 erro do verificador (por exemplo, linha de base indicada que não existe). Isso permite usar o verificador em integração contínua. Os testes do próprio verificador rodam com `python versoes/0.3/testar.py`.
+
+O verificador da 0.2 continua na pasta dela, sem alterações, mas tem os defeitos descritos no [estudo 04](estudo/04-revisao-da-0.2.md). Use o da 0.3.
 
 ## Como contribuir
 

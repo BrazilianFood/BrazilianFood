@@ -1,0 +1,50 @@
+{
+  "protocolo": "dicionario/0.3",
+  "conformidade": { "perfil": "Átomo + M-SUC", "modulos": ["M-SUC/0.3"] },
+  "universo": {
+    "descricao": "Classes, funções e configurações públicas do app de miniabas",
+    "fonte": "manual",
+    "normalizacao": ["barras"],
+    "inventario": [
+      "src/miniaba.js#MiniabaManager",
+      "src/miniaba.js#abrirMiniaba",
+      "config#animacaoAbrir",
+      "config#animacaoFechar"
+    ]
+  },
+  "entradas": [
+    {
+      "id": "k7f2q9w3mx",
+      "nome": "MiniabaManager",
+      "resumo": "Gerenciador central que guarda as miniabas, seus estados e sua ordem, e recalcula o Tipo da janela a cada mudança. Abre miniabas com [[r2d8v6n1ja|abrirMiniaba]] e anima a abertura conforme a [[p3x9m4c8tz|Animação de abrir]].",
+      "alvo": "src\\miniaba.js#MiniabaManager",
+      "brazilianfood/revisor": "Lexicógrafo"
+    },
+    {
+      "id": "r2d8v6n1ja",
+      "nome": "abrirMiniaba",
+      "resumo": "Função que cria uma miniaba nova no fim da fila, já no estado aberto, e devolve o identificador dela.",
+      "alvo": "src/miniaba.js#abrirMiniaba"
+    },
+    {
+      "id": "p3x9m4c8tz",
+      "nome": "Animação de abrir",
+      "resumo": "Configuração que escolhe o efeito visual usado quando uma miniaba abre; o padrão é a persiana.",
+      "alvo": "config#animacaoAbrir"
+    },
+    {
+      "id": "h5s1b7e2wq",
+      "nome": "Animação de fechar",
+      "resumo": "Configuração que escolhe o efeito visual usado quando uma miniaba fecha; o padrão é a persiana invertida. Substituiu, junto com a de abrir, a antiga [[t9c4k2m6yr]].",
+      "alvo": "config#animacaoFechar"
+    },
+    {
+      "id": "t9c4k2m6yr",
+      "nome": "Animação de transição",
+      "resumo": "Configuração antiga que usava um único efeito para abrir e fechar miniabas. Foi dividida em duas configurações separadas.",
+      "alvo": "config#animacaoTransicao",
+      "removida": true,
+      "sucessores": ["p3x9m4c8tz", "h5s1b7e2wq"]
+    }
+  ]
+}

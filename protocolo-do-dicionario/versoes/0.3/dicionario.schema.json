@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BrazilianFood/BrazilianFood/tree/main/protocolo-do-dicionario/versoes/0.3/dicionario.schema.json",
+  "title": "Protocolo do Dicionário 0.3 · serialização de referência",
+  "description": "Esquema da forma do documento (S1, S2, S3, S7). Cobre só o Núcleo: campos de módulos são campos livres para este esquema (S4). As regras que dependem de mais de uma entrada (unicidade, resolução, cobertura, órfãos, perenidade) são conferidas pelo verificador de referência.",
+  "type": "object",
+  "required": ["protocolo", "universo", "entradas"],
+  "properties": {
+    "protocolo": {
+      "type": "string",
+      "pattern": "^dicionario/0\\.3(\\.[0-9]+)?$"
+    },
+    "conformidade": {
+      "type": "object",
+      "properties": {
+        "perfil": { "type": "string", "minLength": 1 },
+        "modulos": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[^\\s/]+/[^\\s/]+$" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "universo": {
+      "type": "object",
+      "required": ["descricao", "inventario"],
+      "properties": {
+        "descricao": { "type": "string", "minLength": 1 },
+        "inventario": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "normalizacao": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "fonte": { "enum": ["manual", "gerado"] }
+      }
+    },
+    "entradas": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entrada" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "description": "S2: sem [ ] | : \\ nem espaço em branco.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\[\\]|:\\\\\\s]+$"
+    },
+    "entrada": {
+      "type": "object",
+      "required": ["id", "nome", "resumo", "alvo"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "nome": { "type": "string", "minLength": 1 },
+        "resumo": { "type": "string", "minLength": 1 },
+        "alvo": { "type": "string", "minLength": 1 },
+        "removida": { "type": "boolean" }
+      }
+    }
+  }
+}
