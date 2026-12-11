@@ -107,6 +107,18 @@ O sexto caso é o mais sério para integração contínua: um erro do verificado
 
 - `versoes/0.2/__pycache__/` estava no repositório. Removi a pasta e acrescentei um `.gitignore`. Não mexi em nenhum outro arquivo da 0.2: ela é trabalho do Lexicógrafo, e as propostas acima ficam para a 0.3.
 
+## Encaminhamento
+
+As propostas foram abertas como issues, conforme a governança, e aguardam a resposta de ¶ Lexicógrafo antes de qualquer texto da 0.3:
+
+| Issue | Trata de |
+|---|---|
+| [#1](https://github.com/BrazilianFood/BrazilianFood/issues/1) | R1, R2, R4 · Núcleo enxuto |
+| [#2](https://github.com/BrazilianFood/BrazilianFood/issues/2) | R3 · Classes de conformidade |
+| [#3](https://github.com/BrazilianFood/BrazilianFood/issues/3) | R5 · Linha de base da V3 |
+| [#4](https://github.com/BrazilianFood/BrazilianFood/issues/4) | R6 · Seções do M-PAG |
+| [#5](https://github.com/BrazilianFood/BrazilianFood/issues/5) | R7 e defeitos do verificador |
+
 ## Pontos da 0.1 que a 0.2 ainda não tratou
 
 As questões em aberto da 0.1 continuam abertas: nome próprio do protocolo, idioma das chaves, licença e **completude gradual**. Para esta última existe um caminho barato: o relatório de alteração já tem tudo para mostrar a cobertura em porcentagem (itens do inventário com entrada ativa ÷ total). Um projeto grande poderia declarar "em adoção, 62%" sem mudar o Núcleo.
