@@ -1,0 +1,45 @@
+{
+  "titulo": "A Corrida da Nuvem",
+  "subtitulo": "Quem constrói, financia e controla a internet do planeta",
+  "video": {
+    "largura": 1920,
+    "altura": 1080,
+    "fps": 30,
+    "crf": 20,
+    "preset": "veryfast"
+  },
+  "tempo": {
+    "respiro_antes": 0.25,
+    "respiro_depois": 0.55,
+    "minimo": {
+      "padrao": 3.0,
+      "capitulo": 4.0,
+      "titulo": 5.0,
+      "mapa": 4.0,
+      "corrida": 7.0,
+      "linha": 5.0,
+      "creditos": 30.0
+    }
+  },
+  "voz": {
+    "motor": "kokoro",
+    "modelo_dir": "/mnt/user-data/uploads/models--hexgrad--Kokoro-82M/snapshots/f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "voz": "pm_santa",
+    "velocidade": 1.12,
+    "taxa": 24000,
+    "pausa_frases": 0.12,
+    "pos_processamento": "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=9000:t=h:w=0.7:g=1.5,acompressor=threshold=0.12:ratio=3:attack=6:release=90:makeup=1.6,deesser=i=0.35"
+  },
+  "trilha": {
+    "volume": 0.22
+  },
+  "legendas": {
+    "max_caracteres": 88,
+    "tamanho": 36
+  },
+  "revisor": {
+    "ppm_maximo": 230,
+    "wer_maximo": 0.25,
+    "wer_amostras": 20
+  }
+}
