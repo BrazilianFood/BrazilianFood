@@ -1,6 +1,6 @@
 # A Corrida da Nuvem · v02
 
-Documentário de cerca de uma hora, em português do Brasil, sobre **quem** construiu a internet: as pessoas, as ideias que tiveram, os lugares onde trabalharam e o que isso virou. Termina com um **mapa da internet em 2026**: quem está conectado, por onde, quanto tempo, nos sites e nos produtos que mais usa.
+Documentário de **57 min 58 s** (14 capítulos), em português do Brasil, sobre **quem** construiu a internet: as pessoas, as ideias que tiveram, os lugares onde trabalharam e o que isso virou. Termina com um **mapa da internet em 2026**: quem está conectado, por onde, quanto tempo, nos sites e nos produtos que mais usa.
 
 O vídeo inteiro (roteiro, voz, música, animação e montagem) é produzido por uma equipe de **agentes de software**. Cada agente tem um papel único, entradas e saídas definidas e cache próprio: mudar uma frase refaz só o trecho dela.
 
@@ -47,6 +47,11 @@ O vídeo inteiro (roteiro, voz, música, animação e montagem) é produzido por
 
 ## Revisão
 
+Folhas de contato de todos os capítulos: [`revisao/folhas/`](revisao/folhas/). Áudio final: −16,1 LUFS, pico −1,0 dBFS.
+
+![Capítulo 06](revisao/folhas/folha06.jpg)
+
+
 - **Folhas de contato**: quatro bugs pegos antes do render final. Elementos de texto sumiam atrás do fundo por ordem de pintura do CSS, números com casas decimais erradas, pictograma sobreposto e um *hook* do React chamado condicionalmente no navegador dos anos 90.
 - **Escuta automática**: a narração inteira (53 min) foi transcrita pelo faster-whisper medium e comparada ao roteiro, trecho a trecho. A diferença global é de 10,3%, quase toda de forma: o transcritor escreve "77%" onde o roteiro diz "setenta e sete por cento", e há cortes nas emendas de 60 s. Dois trechos tinham pronúncia ruim de fato ("GPUs" e "Yahoo") e foram reescritos e narrados de novo. Os resultados estão em `revisao/wer_trechos.json`.
 - **Estilo**: 0 metonímias, 5 menções a dinheiro em 8.949 palavras, 71 pessoas com cartão (`revisao/relatorio_estilo.json`).
@@ -67,6 +72,10 @@ python produzir.py                      # roteirista → narrador → diretor �
 python produzir.py --de diretor --so 05 # refaz só o capítulo 05 a partir da partitura
 node motion/quadros.mjs saida/diretor/cap05.json /tmp/q05   # um quadro por trecho, para revisão
 ```
+
+## Entrega
+
+`2026-12-11_INTERNET-003_a-corrida-da-nuvem_v02_57m58s_1080p30_pt-BR.mp4` (1,97 GB, H.264 1080p30, AAC 192 kbps, 14 marcadores de capítulo) e a legenda `.srt` de mesmo nome, na pasta Vídeos\AI\CLAUDE\INTERNET do usuário. Render: cerca de 4 h em 2 núcleos de CPU (6 quadros por segundo).
 
 ## Estrutura
 

@@ -1,0 +1,226 @@
+{
+  "estilo": {
+    "capitulos": {
+      "00": {
+        "titulo": "Abertura",
+        "palavras": 121,
+        "trechos": 6,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [],
+        "metonimias": []
+      },
+      "01": {
+        "titulo": "A rede que não podia morrer",
+        "palavras": 883,
+        "trechos": 27,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Bob Metcalfe",
+          "Donald Davies",
+          "Elizabeth Feinler",
+          "Jon Postel",
+          "Larry Roberts",
+          "Leonard Kleinrock",
+          "Norman Abramson",
+          "Paul Baran",
+          "Paul Mockapetris",
+          "Radia Perlman",
+          "Vint Cerf e Bob Kahn"
+        ],
+        "metonimias": []
+      },
+      "02": {
+        "titulo": "A teia",
+        "palavras": 517,
+        "trechos": 16,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Brendan Eich",
+          "Marc Andreessen e Eric Bina",
+          "Robert Cailliau",
+          "Tim Berners-Lee"
+        ],
+        "metonimias": []
+      },
+      "03": {
+        "titulo": "O Brasil se conecta",
+        "palavras": 538,
+        "trechos": 14,
+        "cifras_dinheiro": 1,
+        "cifras_por_mil_palavras": 1.9,
+        "pessoas_com_cartao": [
+          "Demi Getschko",
+          "Tadao Takahashi"
+        ],
+        "metonimias": []
+      },
+      "04": {
+        "titulo": "A corrida do ouro",
+        "palavras": 929,
+        "trechos": 25,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Brewster Kahle",
+          "Craig Newmark",
+          "Hiroshi Mikitani",
+          "Jack Ma",
+          "Jeff Bezos",
+          "Jerry Yang e David Filo",
+          "Jimmy Wales e Larry Sanger",
+          "Larry Page e Sergey Brin",
+          "Linus Torvalds",
+          "Marcos Galperin",
+          "Octave Klaba",
+          "Pierre Omidyar",
+          "Ren Zhengfei",
+          "Robin Li",
+          "Sabeer Bhatia e Jack Smith",
+          "Shawn Fanning"
+        ],
+        "metonimias": []
+      },
+      "05": {
+        "titulo": "A nuvem nasce na Cidade do Cabo",
+        "palavras": 700,
+        "trechos": 19,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Andy Jassy",
+          "Chris Pinkham",
+          "Drew Houston",
+          "Wang Jian",
+          "Willem van Biljon"
+        ],
+        "metonimias": []
+      },
+      "06": {
+        "titulo": "O mundo no bolso",
+        "palavras": 747,
+        "trechos": 20,
+        "cifras_dinheiro": 1,
+        "cifras_por_mil_palavras": 1.3,
+        "pessoas_com_cartao": [
+          "Andy Rubin",
+          "Carlos Eduardo Brandt",
+          "David Vélez, Cristina Junqueira e Edward Wible",
+          "Jan Koum e Brian Acton",
+          "Lei Jun",
+          "Mukesh Ambani",
+          "Nadiem Makarim"
+        ],
+        "metonimias": []
+      },
+      "07": {
+        "titulo": "As praças públicas",
+        "palavras": 553,
+        "trechos": 15,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Allen Zhang",
+          "Chad Hurley, Steve Chen e Jawed Karim",
+          "Erik Hersman, Juliana Rotich e David Kobia",
+          "Mark Zuckerberg",
+          "Ory Okolloh",
+          "Zhang Yiming"
+        ],
+        "metonimias": []
+      },
+      "08": {
+        "titulo": "Os dados viram fronteira",
+        "palavras": 491,
+        "trechos": 13,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Arkady Volozh",
+          "Max Schrems"
+        ],
+        "metonimias": []
+      },
+      "09": {
+        "titulo": "Vírus e guardiões",
+        "palavras": 660,
+        "trechos": 17,
+        "cifras_dinheiro": 1,
+        "cifras_por_mil_palavras": 1.5,
+        "pessoas_com_cartao": [
+          "Chen Zhaojun",
+          "Dan Kaminsky",
+          "Marcus Hutchins",
+          "Neel Mehta",
+          "Onel de Guzman",
+          "Robert Tappan Morris"
+        ],
+        "metonimias": []
+      },
+      "10": {
+        "titulo": "Cérebros de silício",
+        "palavras": 671,
+        "trechos": 18,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Fei-Fei Li",
+          "Geoffrey Hinton",
+          "Jensen Huang",
+          "Krizhevsky, Sutskever e Hinton",
+          "Liang Wenfeng",
+          "Morris Chang",
+          "Sam Altman"
+        ],
+        "metonimias": []
+      },
+      "11": {
+        "titulo": "Os novos construtores",
+        "palavras": 695,
+        "trechos": 18,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [
+          "Larry Ellison",
+          "Michael Intrator",
+          "Peng Xiao",
+          "Robin Khuda"
+        ],
+        "metonimias": []
+      },
+      "12": {
+        "titulo": "O mapa da internet em 2026",
+        "palavras": 1233,
+        "trechos": 30,
+        "cifras_dinheiro": 2,
+        "cifras_por_mil_palavras": 1.6,
+        "pessoas_com_cartao": [
+          "Josh Aas, Eric Rescorla, Peter Eckersley e J. Alex Halderman"
+        ],
+        "metonimias": []
+      },
+      "13": {
+        "titulo": "Pessoas e ideias",
+        "palavras": 211,
+        "trechos": 7,
+        "cifras_dinheiro": 0,
+        "cifras_por_mil_palavras": 0.0,
+        "pessoas_com_cartao": [],
+        "metonimias": []
+      }
+    },
+    "numeros_sem_fonte": []
+  },
+  "imagens": 66,
+  "arquivo": {
+    "duration": "3478.400000",
+    "size": "1971027156"
+  },
+  "som": {
+    "lufs_integrado": "-16.1",
+    "lra": "4.8",
+    "pico_dbfs": "-1.0"
+  }
+}
