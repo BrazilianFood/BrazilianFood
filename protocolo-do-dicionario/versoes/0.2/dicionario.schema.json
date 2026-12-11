@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BrazilianFood/BrazilianFood/tree/main/protocolo-do-dicionario/versoes/0.2/dicionario.schema.json",
+  "title": "Protocolo do Dicionário 0.2 · serialização de referência",
+  "description": "Esquema da forma do documento (S1). Confere a estrutura; as regras que dependem de mais de uma entrada (unicidade, resolução, cobertura, órfãos, perenidade) são conferidas pelo verificador de referência. Campos desconhecidos são permitidos em todos os níveis (S4).",
+  "type": "object",
+  "required": ["protocolo", "universo", "entradas"],
+  "properties": {
+    "protocolo": {
+      "type": "string",
+      "pattern": "^dicionario/0\\.2(\\.[0-9]+)?$"
+    },
+    "conformidade": {
+      "type": "object",
+      "properties": {
+        "perfil": { "enum": ["Átomo", "Referência", "Vivo", "Integrado"] },
+        "modulos": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[^\\s/]+(/[^\\s/]+)?$" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "universo": {
+      "type": "object",
+      "required": ["descricao", "inventario"],
+      "properties": {
+        "descricao": { "type": "string", "minLength": 1 },
+        "inventario": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "normalizacao": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "fonte": { "enum": ["manual", "gerado"] }
+      }
+    },
+    "entradas": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entrada" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\[\\]|:\\\\\\s]+$"
+    },
+    "entrada": {
+      "type": "object",
+      "required": ["id", "nome", "resumo", "alvo"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "nome": { "type": "string", "minLength": 1 },
+        "resumo": { "type": "string", "minLength": 1 },
+        "alvo": { "type": "string", "minLength": 1 },
+        "removida": { "type": "boolean" },
+        "sucessores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "minItems": 1
+        }
+      },
+      "if": {
+        "not": { "properties": { "removida": { "const": true } }, "required": ["removida"] }
+      },
+      "then": { "not": { "required": ["sucessores"] } }
+    }
+  }
+}
