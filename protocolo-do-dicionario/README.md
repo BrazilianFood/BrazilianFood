@@ -10,7 +10,7 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 
 | Caminho | O que é | Autor |
 |---|---|---|
-| [`versoes/0.1/`](versoes/0.1/) | Versão original do protocolo | criador do protocolo *(a ser colocada)* |
+| [`versoes/0.1/protocolo.md`](versoes/0.1/protocolo.md) | Versão original do protocolo | criador do protocolo · redação de § Relator |
 | [`versoes/0.2/protocolo.md`](versoes/0.2/protocolo.md) | **Versão 0.2**, rascunho para discussão | ¶ Lexicógrafo |
 | [`versoes/0.2/dicionario.schema.json`](versoes/0.2/dicionario.schema.json) | Esquema JSON da serialização de referência | ¶ Lexicógrafo |
 | [`versoes/0.2/exemplo.json`](versoes/0.2/exemplo.json) | Dicionário de exemplo, conforme ao Núcleo | ¶ Lexicógrafo |
@@ -18,6 +18,7 @@ Este é o espaço de trabalho do protocolo: as versões, o estudo que levou de u
 | [`estudo/01-fundamentos.md`](estudo/01-fundamentos.md) | De que escolas e ideias o protocolo vem | ¶ Lexicógrafo |
 | [`estudo/02-analise-da-0.1.md`](estudo/02-analise-da-0.1.md) | O que pode ser melhorado na 0.1 (19 pontos) | ¶ Lexicógrafo |
 | [`estudo/03-da-0.1-para-a-0.2.md`](estudo/03-da-0.1-para-a-0.2.md) | O que cada ponto virou na 0.2, e o que ficou para a 0.3 | ¶ Lexicógrafo |
+| [`estudo/04-revisao-da-0.2.md`](estudo/04-revisao-da-0.2.md) | Revisão da 0.2: propostas para a 0.3 e defeitos do verificador | § Relator |
 
 ## Como verificar um dicionário
 
