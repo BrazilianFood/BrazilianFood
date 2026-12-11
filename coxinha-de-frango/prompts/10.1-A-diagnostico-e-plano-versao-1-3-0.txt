@@ -1,0 +1,35 @@
+PROMPT 10.1 — ASSISTENTE (prompt interno) — Diagnóstico e plano da versão 1.3.0
+Ordem: derivado do prompt 10 · Origem: assistente · Aspecto: instalação portátil, coxinha na interface
+Data: 2026-12-11
+========================================================================================
+
+DIAGNÓSTICO
+- O CoxinhadeFrango.exe não foi publicado (está no .gitignore) e, mesmo que fosse, só funciona
+  dentro da pasta do projeto, com Python já instalado (cria o .venv) e ffmpeg instalado à parte.
+- Não há emoji de coxinha: o que se usava era o de coxa de frango. Ele aparecia em ~30 lugares (interface, logs,
+  console do inicializador, comentários, README, Dicionário). O ícone (icon.svg e coxinha.ico) já
+  é uma coxinha.
+- Criar um repositório novo exige a API do GitHub (sem token aqui); o .exe vai na pasta do projeto
+  no repositório da conta, com link de download direto (sem Releases).
+
+PLANO
+1. Interface: classe CSS .coxinha que desenha o icon.svg; substitui a coxa de frango no “Olá!”, botão Baixar,
+   avisos (toast), fila vazia, “verificando…” e animação de carregamento. Logs/console/comentários:
+   emoji retirado. README com o ícone no título. Prompts do usuário ficam na íntegra (com o emoji original).
+2. Inicializador com modo portátil: fora da pasta do projeto, instala em %LOCALAPPDATA%\CoxinhaDeFrango
+   o código embutido no .exe, Python 3.11.9 embeddable + pip (wheel extraída), dependências e
+   ffmpeg 9.1 (se faltar), tudo com versão fixa e SHA-256; atalhos no Menu Iniciar/Área de Trabalho;
+   vídeos em Vídeos\Coxinha de Frango. Sem administrador.
+3. Seletor de pastas sem tkinter (Python portátil): janela do Windows via PowerShell, caminho por
+   variável de ambiente.
+4. Testar num perfil de Windows vazio (AppData/Desktop/Vídeos redirecionados, PATH sem ffmpeg, porta
+   8790): instalação completa e um download real. Procurar dados pessoais dentro do .exe.
+5. Testes, Dicionário, README (seção “Baixar para Windows”), versão 1.3.0, publicar.
+
+RESULTADO DO TESTE
+- Instalação completa num perfil vazio; Coxinha 1.3.0 no ar; “Me at the zoo” baixado e “Íntegro”
+  (1º download ~2 min por causa da preparação do desafio JavaScript; o seguinte, 32 s).
+- Primeira tentativa revelou que o pip recusa instalar a si mesmo a partir da wheel: passou a ser
+  extraída direto no site-packages.
+- Efeito colateral do teste: o navegador padrão abriu com o perfil de teste; a janela foi fechada
+  (só os processos desse perfil) e a pasta de teste apagada.

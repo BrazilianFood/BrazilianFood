@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — DICIONÁRIO (Página Padrão, índices, busca) e FLUXOGRAMAS */
+/* Coxinha de Frango — DICIONÁRIO (Página Padrão, índices, busca) e FLUXOGRAMAS */
 .dic { display: flex; flex-direction: column; min-height: 100%; font-size: .92rem; }
 .dic-menu { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
   padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--line); }

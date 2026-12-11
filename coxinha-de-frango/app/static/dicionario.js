@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — DICIONÁRIO (documentação interna exibida em miniabas)
+/* Coxinha de Frango — DICIONÁRIO (documentação interna exibida em miniabas)
  *
  * Marcação usada nos textos das entradas (app/dicionario/*.json):
  *   [[DIC-XXX-0000]] ou [[DIC-XXX-0000|texto]]  → hiperlink (abre miniaba de navegação, C.6)

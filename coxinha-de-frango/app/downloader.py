@@ -1537,7 +1537,7 @@ def _cli(argv: list[str] | None = None) -> int:
 
     from .config import setup_logging
 
-    parser = argparse.ArgumentParser(prog="python -m app.downloader", description="Coxinha de Frango 🍗 (CLI)")
+    parser = argparse.ArgumentParser(prog="python -m app.downloader", description="Coxinha de Frango (CLI)")
     parser.add_argument("url")
     parser.add_argument("--qualidade", default="best",
                         choices=["best", "compatible", "4320", "2160", "1440", "1080", "720", "480", "audio"])

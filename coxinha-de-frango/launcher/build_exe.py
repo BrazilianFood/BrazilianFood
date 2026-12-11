@@ -8,6 +8,7 @@ Uso (na pasta do projeto)::
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -78,23 +79,35 @@ def make_icon() -> None:
     print(f"Ícone: {ICON}")
 
 
-def build() -> None:
+def preparar_pacote(destino: Path) -> Path:
+    """Copia o código da Coxinha (sem caches) para ir dentro do .exe (instalação portátil)."""
+    shutil.rmtree(destino, ignore_errors=True)
+    shutil.copytree(ROOT / "app", destino / "app", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    shutil.copy2(ROOT / "requirements.txt", destino / "requirements.txt")
+    return destino
+
+
+def build(saida: Path = ROOT) -> None:
+    """Gera o CoxinhadeFrango.exe em ``saida`` (padrão: a pasta do projeto)."""
     work = HERE / "build"
+    pacote = preparar_pacote(work / "pacote")
     cmd = [
         sys.executable, "-m", "PyInstaller",
         "--onefile", "--console", "--noconfirm", "--clean",
         "--name", "CoxinhadeFrango",
         "--icon", str(ICON),
-        "--distpath", str(ROOT),
+        "--add-data", f"{pacote}{os.pathsep}pacote",
+        "--distpath", str(saida),
         "--workpath", str(work),
         "--specpath", str(work),
         str(HERE / "launcher.py"),
     ]
     subprocess.run(cmd, check=True)
     shutil.rmtree(work, ignore_errors=True)
-    print(f"\n✅ Pronto: {ROOT / 'CoxinhadeFrango.exe'}")
+    print(f"\n✅ Pronto: {saida / 'CoxinhadeFrango.exe'}")
 
 
 if __name__ == "__main__":
     make_icon()
-    build()
+    # Opcional: pasta de saída (ex.: quando o .exe da pasta do projeto está aberto e travado).
+    build(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT)

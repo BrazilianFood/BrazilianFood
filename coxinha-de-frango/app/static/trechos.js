@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — TRECHOS: escolher partes do vídeo para baixar.
+/* Coxinha de Frango — TRECHOS: escolher partes do vídeo para baixar.
  *
  * Após a análise de um vídeo, a barra de seleção cobre o vídeo inteiro. O usuário arrasta as
  * bordas (ou digita os tempos) e pode adicionar vários trechos; com mais de um, escolhe entre

@@ -209,6 +209,27 @@ sys.stdout.write(escolhida or '')
 """
 
 
+#: Janela "Selecionar pasta" do Windows (Windows Forms) quando o Python não tem tkinter — é o caso
+#: do Python portátil instalado pelo CoxinhadeFrango.exe. Script fixo: o caminho inicial chega pela
+#: variável de ambiente COXINHA_PASTA_INICIAL, nunca interpolado no comando.
+_SCRIPT_DIALOGO_WINDOWS = (
+    "[Console]::OutputEncoding = [Text.Encoding]::UTF8; "
+    "Add-Type -AssemblyName System.Windows.Forms; "
+    "$d = New-Object System.Windows.Forms.FolderBrowserDialog; "
+    "$d.Description = 'Coxinha de Frango - escolha a pasta de destino'; "
+    "$d.ShowNewFolderButton = $true; "
+    "if (Test-Path -LiteralPath $env:COXINHA_PASTA_INICIAL) { $d.SelectedPath = $env:COXINHA_PASTA_INICIAL }; "
+    "$f = New-Object System.Windows.Forms.Form -Property @{TopMost = $true}; "
+    "if ($d.ShowDialog($f) -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::Out.Write($d.SelectedPath) }"
+)
+
+
+def tkinter_disponivel() -> bool:
+    """Verdadeiro se este Python tem o tkinter (o Python portátil do Windows não tem)."""
+    import importlib.util
+
+    return importlib.util.find_spec("tkinter") is not None
+
 def dialogo_nativo(inicial: Path, timeout: float = 600.0) -> str | None:
     """Abre a janela nativa "Selecionar pasta" (tkinter) num processo separado.
 
@@ -221,11 +242,14 @@ def dialogo_nativo(inicial: Path, timeout: float = 600.0) -> str | None:
     Raises:
         PastaError: tkinter indisponível ou a janela não pôde ser aberta.
     """
+    if os.name == "nt" and not tkinter_disponivel():
+        cmd = ["powershell", "-NoProfile", "-NonInteractive", "-STA", "-Command", _SCRIPT_DIALOGO_WINDOWS]
+    else:
+        cmd = [sys.executable, "-c", _SCRIPT_DIALOGO, str(inicial)]
     try:
         result = subprocess.run(
-            [sys.executable, "-c", _SCRIPT_DIALOGO, str(inicial)],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False,
-            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8", "COXINHA_PASTA_INICIAL": str(inicial)},
         )
     except subprocess.TimeoutExpired as exc:
         raise PastaError("A janela de seleção ficou aberta tempo demais.") from exc

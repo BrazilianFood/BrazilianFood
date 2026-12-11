@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — interface (JavaScript puro, sem build) */
+/* Coxinha de Frango — interface (JavaScript puro, sem build) */
 "use strict";
 
 // ------------------------------------------------------------------ utilidades
@@ -38,10 +38,11 @@ function resLabel(h) {
   return `${h}p`;
 }
 
-function toast(message, type = "info", ms = 4500) {
+function toast(message, type = "info", ms = 4500, coxinha = false) {
   const el = document.createElement("div");
   el.className = `toast ${type}`;
   el.textContent = message;
+  if (coxinha) el.insertAdjacentHTML("afterbegin", '<span class="coxinha" aria-hidden="true"></span>');
   $("#toasts").append(el);
   setTimeout(() => el.remove(), ms);
 }
@@ -398,7 +399,7 @@ $("#download-btn").addEventListener("click", async () => {
   btn.disabled = true;
   try {
     const res = await api("/api/downloads", { method: "POST", body: { items, options } });
-    toast(`🍗 ${res.created.length} vídeo(s) adicionados à fila!`, "success");
+    toast(`${res.created.length} vídeo(s) adicionados à fila!`, "success", 4500, true);
     showTab("fila");
   } catch (err) {
     toast(err.message, "error", 7000);
@@ -469,7 +470,7 @@ function renderQueue() {
   const list = $("#queue-list");
   const jobs = [...state.jobs.values()].sort((a, b) => b.id - a.id).filter(jobMatches);
   if (!jobs.length) {
-    list.innerHTML = `<div class="empty"><span class="big-emoji">🍗</span>Nenhum download por aqui. Cole uma URL na aba Baixar!</div>`;
+    list.innerHTML = `<div class="empty"><span class="coxinha big" aria-hidden="true"></span>Nenhum download por aqui. Cole uma URL na aba Baixar!</div>`;
   } else {
     list.innerHTML = jobs.map((j) => `<div class="job" data-id="${j.id}" data-status="${j.status}">${jobHTML(j)}</div>`).join("");
   }
@@ -538,7 +539,7 @@ function connectWS() {
     const msg = JSON.parse(ev.data);
     if (msg.type === "job") updateJob(msg.job);
     else if (msg.type === "job_removed") { state.jobs.delete(msg.id); renderQueue(); }
-    else if (msg.type === "notice") toast(msg.message, msg.level === "warning" ? "warning" : "info", 8000);
+    else if (msg.type === "notice") toast(msg.message, msg.level === "warning" ? "warning" : "info", 8000, true);
     else if (msg.type === "notificacao") receberNotificacao(msg.notificacao);
     else if (msg.type === "library_changed" && !$("#tab-biblioteca").hidden) loadLibrary(true);
     else if (msg.type === "subscription" && !$("#tab-assinaturas").hidden) loadSubscriptions();
@@ -695,7 +696,7 @@ function renderSubs() {
         <div class="name">${s.kind === "playlist" ? "📃" : "📺"} ${esc(s.name || "(nome ao verificar)")}</div>
         <div class="url">${esc(s.url)}</div>
         <div class="info">A cada ${every} · ${esc(qLabel)} ·
-          ${s.checking ? `<span class="spin">🍗</span> verificando…` : s.last_checked ? `última: ${fmtDate(s.last_checked)} — ${esc(s.last_result || "")}` : "ainda não verificada"}
+          ${s.checking ? `<span class="spin coxinha" aria-hidden="true"></span> verificando…` : s.last_checked ? `última: ${fmtDate(s.last_checked)} — ${esc(s.last_result || "")}` : "ainda não verificada"}
           ${s.next_check && s.enabled ? ` · próxima: ${fmtDate(s.next_check)}` : ""}</div>
       </div>
       <div class="row wrap">

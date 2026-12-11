@@ -1,4 +1,4 @@
-ÍNDICE DOS PROMPTS — Coxinha de Frango 🍗
+ÍNDICE DOS PROMPTS — Coxinha de Frango
 ========================================================================================
 
 Esta pasta guarda TODOS os prompts usados para criar a aplicação, um por arquivo .txt.
@@ -50,6 +50,10 @@ CATÁLOGO (ordem · origem · aspecto · versão resultante)
          09-U-bloqueio-do-youtube-mesmo-trocando-de-vpn.txt
 09.1  A  Diagnóstico (IPv6 fora da VPN, recarga do yt-dlp, cookies travados) e plano 1.2.3
          09.1-A-diagnostico-e-plano-versao-1-2-3.txt
+10    U  Executável para qualquer um baixar e coxinhas no lugar das coxas          → 1.3.0
+         10-U-executavel-para-qualquer-um-e-coxinhas.txt
+10.1  A  Diagnóstico e plano: instalação portátil e coxinha na interface
+         10.1-A-diagnostico-e-plano-versao-1-3-0.txt
 
 CATÁLOGO POR ASPECTO
 ----------------------------------------------------------------------------------------
@@ -63,6 +67,8 @@ Trechos de vídeo ............... 06 (item 1), 06.1, 08, 08.1
 Home / dashboard ............... 06 (item 2), 06.1
 Autocorreção / bugs ............ 06 (item 3), 06.1, 07, 07.1, 09, 09.1
 Catalogação de prompts ......... 06 (item 0)
+Instalação / executável ........ 03, 03.1, 10, 10.1
+Identidade visual (coxinha) .... 10, 10.1
 
 VERSÕES DO PROMPT-MESTRE DAS MINIABAS
 ----------------------------------------------------------------------------------------

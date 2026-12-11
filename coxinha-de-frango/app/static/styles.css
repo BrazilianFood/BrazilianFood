@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — dourado/laranja sobre fundo escuro, com modo claro */
+/* Coxinha de Frango — dourado/laranja sobre fundo escuro, com modo claro */
 :root {
   --bg: #16120d;
   --bg2: #1f1912;
@@ -261,7 +261,13 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .toast.warning { border-left-color: var(--warn); }
 @keyframes pop { from { transform: translateY(8px); opacity: 0; } }
 .loading { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 30px; color: var(--muted); }
-.loading::before { content: "🍗"; font-size: 1.6rem; animation: spin 1.2s linear infinite; }
+.loading::before { content: ""; width: 1.6rem; height: 1.6rem; background: url("/static/icon.svg") center / contain no-repeat;
+  animation: spin 1.2s linear infinite; }
+/* A coxinha da aplicação (o mesmo desenho do ícone): não existe emoji de coxinha, só o de coxa de frango. */
+.coxinha { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em;
+  background: url("/static/icon.svg") center / contain no-repeat; }
+.coxinha.big { display: block; width: 3rem; height: 3rem; margin: 0 auto 6px; }
+.toast .coxinha { margin-right: 6px; }
 
 /* ---------- celular ---------- */
 @media (max-width: 720px) {

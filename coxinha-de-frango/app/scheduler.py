@@ -125,7 +125,7 @@ class SubscriptionScheduler:
             result = self._process(sub, listing, settings)
             self._save_result(sub_id, result["message"], name=listing.get("title") or listing.get("channel"))
             if result["added"]:
-                self._queue.notify(f"🍗 {sub.name or sub.url}: {result['added']} vídeo(s) novo(s) na fila.")
+                self._queue.notify(f"{sub.name or sub.url}: {result['added']} vídeo(s) novo(s) na fila.")
             return result
         finally:
             self._checking.discard(sub_id)

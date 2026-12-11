@@ -102,7 +102,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Inicializa banco, fila e agendador; encerra tudo ao desligar."""
     settings = get_settings()
     setup_logging(settings)
-    log.info("🍗 Coxinha de Frango %s — yt-dlp %s", __version__, ytdlp_version())
+    log.info("Coxinha de Frango %s — yt-dlp %s", __version__, ytdlp_version())
     init_db(settings.db_path)
     state.ffmpeg = ffmpeg_status(settings)
     if not state.ffmpeg["ok"]:

@@ -8,3 +8,4 @@ downloads/
 launcher/build/
 *.spec
 CoxinhadeFrango.exe
+dist/

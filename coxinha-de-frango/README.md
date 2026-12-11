@@ -1,4 +1,4 @@
-# 🍗 Coxinha de Frango
+# <img src="app/static/icon.svg" width="40" height="40" alt="" align="top"> Coxinha de Frango
 
 Aplicação web **local** para baixar vídeos do YouTube para armazenamento e backup pessoal,
 sempre na **máxima qualidade disponível** — 8K, 4K, 60 fps e HDR quando o vídeo oferecer.
@@ -13,10 +13,32 @@ Roda no seu computador (ou num servidor doméstico) e é usada pelo navegador, i
 > Use apenas para conteúdo que você tem direito de guardar (seus vídeos, conteúdo licenciado
 > para download, cópias de backup pessoal permitidas na sua jurisdição) e respeite os Termos do YouTube.
 
+## Baixar para Windows (o jeito fácil)
+
+**[⬇ Baixar o CoxinhadeFrango.exe](https://github.com/BrazilianFood/BrazilianFood/raw/main/coxinha-de-frango/baixar/CoxinhadeFrango.exe)** (7 MB · Windows 10/11, 64 bits)
+
+1. Baixe o arquivo e dê **dois cliques** nele (pode ficar na pasta Downloads mesmo).
+2. Se aparecer **“O Windows protegeu o computador”**, clique em **Mais informações** → **Executar assim
+   mesmo**. O aviso aparece porque o programa não tem assinatura digital paga, não por ter algo errado.
+3. Na primeira vez ele instala tudo sozinho, sem pedir administrador: o Python, as peças da Coxinha
+   e o ffmpeg (se você ainda não tiver). São cerca de 200 MB de download, com o progresso na janela.
+   Cada arquivo baixado é conferido (SHA-256); se vier diferente do esperado, nada é instalado.
+4. O navegador abre na Coxinha. Pronto! Também ficam atalhos no **Menu Iniciar** e na **Área de Trabalho**.
+
+- Os vídeos vão para **Vídeos\Coxinha de Frango** (dá para trocar em Configurações).
+- O programa fica em `%LOCALAPPDATA%\CoxinhaDeFrango`. Para **desinstalar**, apague essa pasta e os atalhos.
+- Fechar a janela preta desliga a Coxinha. Das outras vezes ela abre em segundos.
+- O primeiro download pode demorar um ou dois minutos a mais: o YouTube exige um desafio em
+  JavaScript, e a primeira resolução prepara um cache.
+- Para atualizar, baixe o .exe de novo e abra: o código é trocado e seus dados, fila e biblioteca ficam.
+
+As instruções abaixo são para quem quer rodar a partir do código (Windows, macOS, Linux ou Docker).
+
 ---
 
 ## Sumário
 
+0. [Baixar para Windows (o jeito fácil)](#baixar-para-windows-o-jeito-fácil)
 1. [Instalação](#instalação) — [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Docker](#docker)
 2. [Uso](#uso)
 3. [Qualidade, contêineres e compatibilidade](#qualidade-contêineres-e-compatibilidade)
@@ -51,12 +73,16 @@ JavaScript para o YouTube — o **Deno** já é instalado automaticamente pelo `
   clique em *Mais informações* → *Executar assim mesmo*.
 - O ffmpeg instalado pelo `winget` é encontrado automaticamente, mesmo antes de reiniciar o Windows.
 
-Para recompilar o `.exe` (depois de mexer em `launcher/launcher.py`):
+Para recompilar o `.exe` (depois de mexer no código: ele leva a pasta `app` dentro dele):
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python launcher\build_exe.py
 ```
+
+Se o `CoxinhadeFrango.exe` da pasta estiver aberto (travado), gere em outra pasta, por exemplo
+`.venv\Scripts\python launcher\build_exe.py dist`. O mesmo `.exe` serve aos dois usos: ao lado da
+pasta `app` ele usa o `.venv`; em qualquer outro lugar ele faz a instalação portátil descrita no topo.
 
 **Jeito manual (terminal):**
 
@@ -140,7 +166,7 @@ docker compose up -d --build
 
 | Aba | O que faz |
 |---|---|
-| **Baixar** | Cole a URL (vídeo, playlist, canal, Shorts, YouTube Music) → **Analisar**. Para vídeos mostra miniatura, título, canal, duração, data e o melhor formato disponível; para playlists/canais lista os itens com caixas de seleção. Escolha a qualidade, as opções extras e, se quiser, outra pasta só para este download em **Salvar em → 📁 Selecionar…**; depois clique **🍗 Baixar**. |
+| **Baixar** | Cole a URL (vídeo, playlist, canal, Shorts, YouTube Music) → **Analisar**. Para vídeos mostra miniatura, título, canal, duração, data e o melhor formato disponível; para playlists/canais lista os itens com caixas de seleção. Escolha a qualidade, as opções extras e, se quiser, outra pasta só para este download em **Salvar em → 📁 Selecionar…**; depois clique **Baixar**. |
 | **Fila** | Status (aguardando, baixando, processando, concluído, erro…), % , velocidade, tamanho, tempo restante. Pausar, cancelar, retomar, tentar novamente, remover. Concluído: clique no caminho do arquivo ou em **📂 Mostrar na pasta**. |
 | **Biblioteca** | Tudo o que foi baixado, com busca e filtros (canal, resolução, data de publicação, vídeo/áudio). Reproduzir no navegador, mostrar na pasta, baixar o arquivo, estatísticas por canal. |
 | **Assinaturas** | Canais ou playlists verificados a cada N horas; só vídeos novos entram na fila. |

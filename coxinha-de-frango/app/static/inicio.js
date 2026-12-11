@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — INÍCIO (Home): dashboard com painéis em tempo real.
+/* Coxinha de Frango — INÍCIO (Home): dashboard com painéis em tempo real.
  *
  * Abre ao clicar no ícone/nome da aplicação. Painéis: Agora (fila e gráfico de velocidade ao
  * vivo), Autocorreção e notificações, Sessão, Saúde do sistema, Disco, Biblioteca, Atividade

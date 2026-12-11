@@ -1,4 +1,4 @@
-/* Coxinha de Frango 🍗 — sistema de MINIABAS (painéis laterais)
+/* Coxinha de Frango — sistema de MINIABAS (painéis laterais)
  *
  * Termos (ver Dicionário › Conceitos): Janela principal, Miniaba, Abinha, Lombada,
  * Barra superior da miniaba, Pilha de abinhas.

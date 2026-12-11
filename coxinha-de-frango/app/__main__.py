@@ -23,7 +23,7 @@ def main() -> None:
         time.sleep(delay)  # reinício: espera o processo anterior liberar a porta
     settings = get_settings()
     shown = "localhost" if settings.host in ("127.0.0.1", "0.0.0.0") else settings.host
-    print(f"🍗 Coxinha de Frango em http://{shown}:{settings.port}")
+    print(f"Coxinha de Frango em http://{shown}:{settings.port}")
     uvicorn.run("app.main:app", host=settings.host, port=settings.port, log_level="warning")
 
 
