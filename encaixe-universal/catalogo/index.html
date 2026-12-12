@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encaixe Universal</title>
-<meta name="claude:search" content="Catálogo interativo de oito conceitos de conectores plásticos para unir chapas de MDF, compensado e acrílico e montar caixas. Escolha a espessura da chapa e o material, compare os conceitos e abra a ficha técnica completa de cada peça, com geometria, dimensões, material, fabricação, tolerâncias, cargas e referências. Inclui um simulador do came em espiral logarítmica.">
+<meta name="claude:search" content="Catálogo interativo de oito conceitos de conectores plásticos para unir chapas de MDF, compensado e acrílico e montar caixas. Escolha a espessura da chapa e o material, compare os conceitos e abra a ficha técnica completa de cada peça, com geometria, dimensões, material, fabricação, tolerâncias, cargas e referências. Inclui um simulador do came em espiral logarítmica e um modelo 3D animado de cada peça, mostrando a montagem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +83,11 @@ tr.cur td{background:var(--pl2);font-weight:600}
 .scores{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}
 .scores b{font-family:Archivo,sans-serif}
 .back{margin-bottom:14px}
+.v3{background:light-dark(#f3efe8,#1f1c18);border-radius:12px;padding:8px}
+.v3 canvas{display:block;width:100%;border-radius:8px;cursor:grab;touch-action:none}
+.vc{display:flex;gap:10px;align-items:center;padding:6px 4px 0}
+.vc input{flex:1}
+.geo2d{max-width:420px;margin-top:8px}.geo2d svg{width:100%;height:auto;background:var(--pl2);border-radius:10px}
 .combo{background:var(--pl);color:#fff}
 .combo a{color:#fff}
 :root[data-theme=dark] .combo{color:#0d1020}:root[data-theme=dark] .combo a{color:#0d1020}
@@ -184,6 +189,9 @@ footer{border-top:1px solid var(--line)}
 </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="models.js"></script>
 <script>
 {
 const TS=[3,6,9,12,15,18,25];
@@ -423,9 +431,9 @@ function ficha(c){
  return`<div class="in"><a class="back" href="#catalogo">← Voltar ao catálogo</a>
 <div class="fh" style="margin-top:12px"><div><h2>${c.n}</h2><p class="small">Inspiração: ${c.ins}</p><p class="lead">${c.line}</p>
 <div class="scores">${Object.keys(CR).map(k=>`<span>${CR[k]} <b>${c.s[k]}</b>/5</span>`).join('')}</div>
-<p class="tag"><span class="dot ${cls[f[0]]}"></span>${st.t} mm em ${MAT[st.mat]}: ${f[1]}. Faixa: ${c.rng}.</p></div>${DR[c.id]()}</div>
+<p class="tag"><span class="dot ${cls[f[0]]}"></span>${st.t} mm em ${MAT[st.mat]}: ${f[1]}. Faixa: ${c.rng}.</p><p class="small">Modelo 3D com chapa de ${st.t} mm: arraste para girar, use a roda ou dois dedos para aproximar. Plástico em azul, peças móveis e travas em laranja, TPU em preto. Os arquivos STL das partes plásticas estão na pasta <code>encaixe-universal/stl/</code>.</p></div><div class="v3" id="v3"><div class="vc"><button id="vPlay" type="button">Pausar</button><input id="vP" type="range" min="0" max="1000" value="0" aria-label="Etapa da montagem"></div></div></div>
 <div class="sec"><h3>Princípio físico</h3>${c.pri}</div>
-<div class="cols"><div class="sec"><h3>Geometria</h3>${L(c.geo)}</div><div class="sec"><h3>Material</h3>${L(c.mat)}</div></div>
+<div class="cols"><div class="sec"><h3>Geometria</h3>${L(c.geo)}<div class="geo2d">${DR[c.id]()}</div></div><div class="sec"><h3>Material</h3>${L(c.mat)}</div></div>
 <div class="sec"><h3>Dimensões por espessura de chapa</h3><div class="scroll"><table class="stack"><thead><tr><th>Chapa</th><th>Variante</th><th>Ajuste</th><th>Cota-chave</th><th>Carga de projeto</th></tr></thead><tbody>${TS.map(t=>{const d=c.dims(t);return`<tr class="${t===st.t?'cur':''}"><td>${t} mm</td>${d.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="small">Carga de projeto: força de arrancamento por conector, com fator de segurança 2 e redução por fluência. Em chapas de 3 e 6 mm o limite passa a ser a própria chapa.</p></div>
 <div class="cols"><div class="sec"><h3>Fabricação</h3>${L(c.fab)}</div><div class="sec"><h3>Tolerâncias</h3>${L(c.tol)}</div></div>
 <div class="sec"><h3>Carga estimada</h3>${c.carga}</div>
@@ -433,10 +441,39 @@ function ficha(c){
 <div class="cols"><div class="sec"><h3>Prós</h3>${L(c.pro)}</div><div class="sec"><h3>Contras</h3>${L(c.con)}</div></div>
 <div class="cols"><div class="sec"><h3>Riscos e o que medir primeiro</h3>${L(c.risco)}</div><div class="sec"><h3>Referências</h3>${L(c.ref.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`))}</div></div>
 </div>`}
+/* visualizador 3D */
+const RM3=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOD=(window.THREE&&window.makeModels)?window.makeModels(THREE):null;
+const V={};
+function stop3(){cancelAnimationFrame(V.raf);if(V.ro)V.ro.disconnect();if(V.ctl)V.ctl.dispose();if(V.R)V.R.dispose();V.R=null}
+function view(id){
+ stop3();const host=$('v3');if(!host)return;
+ if(!MOD||!THREE.OrbitControls){host.insertAdjacentHTML('afterbegin','<p class="small">O modelo 3D não carregou neste navegador.</p>');return}
+ const cv=document.createElement('canvas');host.prepend(cv);
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();host.insertAdjacentHTML('afterbegin','<p class="small">Este navegador não oferece WebGL.</p>');return}
+ V.R=R;R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x8a7560,.85));
+ const dl=new THREE.DirectionalLight(0xffffff,.85);dl.position.set(150,260,200);sc.add(dl);const d2=new THREE.DirectionalLight(0xffffff,.3);d2.position.set(-200,80,-120);sc.add(d2);
+ const m=MOD.build(id,st.t);sc.add(m.g);m.anim(1);
+ const bb=new THREE.Box3();for(const q of [0,.5,1]){m.anim(q);m.g.updateMatrixWorld(true);m.g.traverse(o=>{if(o.isMesh&&o.userData.print)bb.expandByObject(o)})}
+ const c=bb.getCenter(new THREE.Vector3()),r=bb.getSize(new THREE.Vector3()).length()/2,dv=m.dir||[1,.8,1.4];
+ const cam=new THREE.PerspectiveCamera(32,1,1,8000);cam.position.copy(c).add(new THREE.Vector3(dv[0],dv[1],dv[2]).normalize().multiplyScalar(r*3.4));
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.target.copy(c);ctl.enableDamping=true;ctl.update();V.ctl=ctl;
+ const size=()=>{const w=host.clientWidth-16,h=Math.round(w*.72);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ V.ro=new ResizeObserver(size);V.ro.observe(host);size();
+ let p=RM3?1:0,play=!RM3,hold=0,last=performance.now();
+ const btn=$('vPlay'),rg=$('vP');const lab=()=>btn.textContent=play?'Pausar':'Animar';lab();
+ btn.onclick=()=>{play=!play;if(play&&p>=1)p=0;lab()};
+ rg.oninput=()=>{play=false;lab();p=rg.value/1000};
+ const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(play){if(p<1)p=Math.min(1,p+dt/6);else if((hold+=dt)>1.6){p=0;hold=0}}
+  m.anim(p);rg.value=Math.round(p*1000);ctl.update();R.render(sc,cam);V.raf=requestAnimationFrame(loop)};
+ V.raf=requestAnimationFrame(loop);
+}
 function route(){
  const id=location.hash.slice(1),c=C.find(x=>x.id===id),fs=$('ficha');
- if(c){fs.hidden=false;fs.innerHTML=ficha(c);return true}
- fs.hidden=true;fs.innerHTML='';return false
+ if(c){fs.hidden=false;fs.innerHTML=ficha(c);view(c.id);return true}
+ stop3();fs.hidden=true;fs.innerHTML='';return false
 }
 window.addEventListener('hashchange',()=>{if(route())$('ficha').scrollIntoView()});
 

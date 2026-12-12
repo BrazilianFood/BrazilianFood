@@ -4,7 +4,7 @@ Uma peça de plástico, inteiriça ou de poucas peças, que une chapas planas (M
 acrílico; 3 a 25 mm) com firmeza e permite montar caixas. A busca foi pelo extraordinário: soluções
 elegantes que parecem "desafiar a física", sem que nenhuma de fato desafie.
 
-- **Catálogo interativo:** [`catalogo/index.html`](catalogo/index.html) (abra no navegador; é um arquivo só, sem dependências além de fontes do Google)
+- **Catálogo interativo:** [`catalogo/index.html`](catalogo/index.html) (abra no navegador junto com `models.js`; carrega three.js e fontes de CDNs)
 - **Pesquisa completa:** seis relatórios em `pesquisa/`, com todas as fontes
 - **Autoria:** ⧉ Samblador (Claude Opus 5.5, Anthropic), dezembro de 2026, a pedido de Victor
 
@@ -37,6 +37,23 @@ Ordem sugerida de protótipos: Catraca Vernier e Bico de Pato (rápidos), Garra 
 
 A ficha completa de cada um (geometria, dimensões por espessura, material, fabricação, tolerâncias,
 carga, montagem, desmontagem, prós, contras, riscos e referências) está no catálogo.
+
+## Modelos 3D e STL
+
+Cada ficha do catálogo tem um modelo 3D animado da montagem, gerado por `catalogo/models.js`
+(three.js r128, geometria paramétrica pela espessura da chapa). O mesmo código exporta as partes
+plásticas em STL (mm, montadas na posição de uso) para a pasta `stl/`:
+
+| Arquivo | Espessura |
+|---|---|
+| `garra-espiral-corpo-S-3a14mm.stl` | modelado com chapa de 9 mm |
+| `garra-espiral-corpo-L-13a25mm.stl` | modelado com chapa de 18 mm |
+| `catavento-15mm.stl`, `cunha-gravidade-15mm.stl`, `laco-tensegrity-15mm.stl`, `catraca-vernier-15mm.stl`, `bico-de-pato-15mm.stl`, `elitro-15mm.stl`, `lamina-origami-15mm.stl` | 15 mm |
+
+São **modelos de conceito**, montados a partir de sólidos simples sobrepostos: servem para ver
+proporções e imprimir maquetes, não são peças de produção. Antes de imprimir, separe as peças
+móveis, una os sólidos no fatiador e acrescente folgas (0,2–0,4 mm em FDM). Molas, pinos de aço,
+dentes finos e flexuras ainda não estão detalhados.
 
 ## Método
 
