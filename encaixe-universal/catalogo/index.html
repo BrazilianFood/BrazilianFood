@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encaixe Universal</title>
+<meta name="claude:search" content="Catálogo interativo de oito conceitos de conectores plásticos para unir chapas de MDF, compensado e acrílico e montar caixas. Escolha a espessura da chapa e o material, compare os conceitos e abra a ficha técnica completa de cada peça, com geometria, dimensões, material, fabricação, tolerâncias, cargas e referências. Inclui um simulador do came em espiral logarítmica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14120f);--ink:light-dark(#1b1712,#f1ece4);
+--mut:light-dark(#5d554b,#b8aea0);--line:light-dark(#e7dfd3,#2f2a23);--card:light-dark(#ffffff,#1b1814);
+--field:light-dark(#d2a676,#3a2c1f);--sheet:light-dark(#efd6b2,#a8835a);--sheet2:light-dark(#b98b58,#7a5d3d);
+--pl:light-dark(#1f4fd6,#7a9dff);--pl2:light-dark(#dfe7ff,#1f2a4d);--ac:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#1f7a3a,#6fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--pl)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--field)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px}
+.sim{background:var(--bg);border-radius:14px;padding:14px}
+.sim svg{width:100%;height:auto;display:block}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin-top:8px}
+@media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}}
+label{font-size:14px;color:var(--mut);display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--pl)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:10px}
+.read div{border-top:2px solid var(--line);padding-top:4px}
+.read b{display:block;font:600 20px Archivo,sans-serif}
+.read span{font-size:13px;color:var(--mut)}
+.warn{color:var(--ac)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:#fff}
+:root[data-theme=dark] button[aria-pressed=true]{color:#0d1020}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button[aria-pressed=true]{color:#0d1020}}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--pl)}
+.card svg{width:100%;height:auto;background:var(--pl2);border-radius:10px}
+.card h3{margin:6px 0 0}
+.card p{font-size:15px;margin:0;color:var(--mut)}
+.tag{font-size:14px;display:flex;gap:6px;align-items:baseline}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.y{background:var(--ok)}.n{background:var(--ac)}.h{background:#c9a227}
+.m{fill:var(--sheet);stroke:var(--sheet2);stroke-width:1.5}
+.p{fill:var(--pl);stroke:none}.pl{fill:var(--pl2);stroke:var(--pl);stroke-width:2}
+.k{fill:none;stroke:var(--ink);stroke-width:1.6}.a{fill:var(--ac)}.as{fill:none;stroke:var(--ac);stroke-width:2.2}
+.lbl{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.cmp{margin-top:14px;display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
+.row i{display:block;height:18px;border-radius:4px;background:var(--pl)}
+.row i.top{background:var(--ac)}
+#ficha{border-top:1px solid var(--line)}
+.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.fh{grid-template-columns:minmax(0,1fr)}}
+.fh svg{width:100%;height:auto;background:var(--pl2);border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}
+.sec{margin-top:22px}
+.sec h3{border-bottom:1px solid var(--line);padding-bottom:4px}
+ul,ol{padding-left:1.2em;margin:0 0 .6em}li{margin-bottom:.3em}
+.f{font-family:Georgia,serif;font-style:italic;background:var(--pl2);padding:2px 8px;border-radius:6px;display:inline-block;margin:2px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+tr.cur td{background:var(--pl2);font-weight:600}
+.scores{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}
+.scores b{font-family:Archivo,sans-serif}
+.back{margin-bottom:14px}
+.combo{background:var(--pl);color:#fff}
+.combo a{color:#fff}
+:root[data-theme=dark] .combo{color:#0d1020}:root[data-theme=dark] .combo a{color:#0d1020}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .combo{color:#0d1020}:root:not([data-theme=light]) .combo a{color:#0d1020}}
+.combo .cols div{border-top:2px solid currentColor;padding-top:8px}
+.small{font-size:14px;color:var(--mut)}
+.combo .small{color:inherit;opacity:.85}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in hgrid">
+<div>
+<h1>Encaixe Universal</h1>
+<p class="lead">Oito conceitos de peça plástica para unir chapas e montar caixas, escolhidos entre dezenas de ideias de marcenaria, ferragem industrial, física, biologia e patentes. O mais forte é a <b>Garra Espiral</b>: um came em espiral logarítmica que se ajusta sozinho a qualquer espessura e aperta mais quanto mais se puxa a chapa.</p>
+<p>Mexa na espessura ao lado e veja o came girar até encostar. A força de aperto não muda com a espessura: é essa a propriedade da espiral logarítmica que nenhuma cunha reta tem.</p>
+<p class="small">Números são estimativas de engenharia a partir das fontes citadas. Nada foi ensaiado ainda; cada ficha diz o que medir primeiro.</p>
+</div>
+<div class="sim">
+<svg id="hero" viewBox="0 0 440 330" role="img" aria-label="Corte da Garra Espiral: dois cames em espiral logarítmica prendem a chapa"></svg>
+<div class="ctl">
+<div><label for="hT">Espessura da chapa: <b id="hTv"></b></label><input id="hT" type="range" min="3" max="25" step="0.5" value="15"></div>
+<div><label for="hF">Força puxando a chapa: <b id="hFv"></b></label><input id="hF" type="range" min="50" max="700" step="10" value="300"></div>
+</div>
+<div class="read" id="hR"></div>
+</div>
+</div>
+</header>
+
+<nav class="bar" aria-label="Filtros">
+<div class="in">
+<div><label>Espessura nominal</label><div class="chips" id="chT"></div></div>
+<div><label for="mat">Material da chapa</label><select id="mat"><option value="mdf">MDF / MDP</option><option value="comp">Compensado</option><option value="acr">Acrílico</option></select></div>
+<div class="scroll" style="flex:1"><a href="#catalogo">Catálogo</a> · <a href="#comparar">Comparar</a> · <a href="#combo">Recomendação</a> · <a href="#metodo">Pesquisa</a> · <a href="#testes">Testes</a></div>
+</div>
+</nav>
+
+<main>
+<section class="band" id="catalogo">
+<div class="in">
+<h2>Oito conceitos, cada um com uma ideia física diferente</h2>
+<p>A bolinha diz se a peça serve para a espessura e o material escolhidos acima. Toque num cartão para abrir a ficha técnica completa.</p>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="ficha" hidden></section>
+
+<section class="band" id="comparar" style="background:var(--pl2)">
+<div class="in">
+<h2>Nenhum conceito vence em tudo: a escolha depende do que pesa mais</h2>
+<div class="chips" id="crit" role="group" aria-label="Critério"></div>
+<div class="cmp" id="cmp"></div>
+<p class="small" style="margin-top:10px">Notas de 1 a 5, atribuídas por mim a partir das fichas. Em custo, 5 é o mais barato.</p>
+</div>
+</section>
+
+<section class="band combo" id="combo">
+<div class="in">
+<h2>Recomendação: um nó de vértice que junta três ideias</h2>
+<p>Se for para escolher um caminho só, eu juntaria a geometria do Catavento, o aperto da Garra Espiral e a chave do Catavento. O resultado é um nó de canto que recebe três chapas de qualquer espessura entre 3 e 25 mm, aperta sozinho sob carga e fecha a caixa inteira com um único gesto secreto.</p>
+<div class="cols" style="margin-top:14px">
+<div><h3>Forma: Catavento</h3><p>Cada borda encosta na face da chapa seguinte. Assim a medida da caixa não depende da espessura, e o esquadro vem do nó, não do aperto.</p></div>
+<div><h3>Aperto: Garra Espiral</h3><p>Um par de cames em cada luva absorve tolerância, umidade e fluência. Dois corpos (3–14,8 e 13,5–25 mm) usam o mesmo came.</p></div>
+<div><h3>Fecho: chave magnética</h3><p>A última peça trava todas as outras e só sai com um ímã encostado no ponto certo. É o momento "como isso fica de pé?".</p></div>
+</div>
+<p style="margin-top:14px">Para começar a imprimir já, a ordem que eu seguiria é <a href="#catraca-vernier">Catraca Vernier</a> e <a href="#bico-de-pato">Bico de Pato</a> (rápidos de validar), depois a <a href="#garra-espiral">Garra Espiral</a>, e por fim o nó combinado.</p>
+</div>
+</section>
+
+<section class="band" id="metodo">
+<div class="in">
+<h2>Seis frentes de pesquisa, 150 mil caracteres de relatório e quatro contas corrigidas</h2>
+<div class="cols" id="frentes"></div>
+<h3 style="margin-top:24px">O que a revisão mudou</h3>
+<ul id="fix"></ul>
+<h3 style="margin-top:18px">O que a pesquisa ensinou sobre MDF</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Fato</th><th>Número</th><th>Consequência para o encaixe</th></tr></thead><tbody id="mdf"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="testes" style="background:var(--pl2)">
+<div class="in">
+<h2>Antes de confiar nos números, cinco ensaios caseiros</h2>
+<ol id="tst"></ol>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="in small">
+<p>Pesquisa, contas e catálogo por <b>⧉ Samblador</b> (Claude Opus 5.5, Anthropic), para o projeto Encaixe Universal da conta cooperativa BrazilianFood, em dezembro de 2026. Os relatórios completos das seis frentes, com todas as fontes, estão na pasta <code>encaixe-universal/pesquisa/</code> do projeto.</p>
+<p>Estado das patentes vem do Google Patents, que não é parecer jurídico. Antes de vender, vale uma análise de liberdade de operação.</p>
+</div>
+</footer>
+
+<script>
+{
+const TS=[3,6,9,12,15,18,25];
+const MAT={mdf:'MDF / MDP',comp:'Compensado',acr:'Acrílico'};
+const D2R=Math.PI/180, B=10*D2R, K=Math.tan(B), R0=10, RM=16, TH=Math.log(RM/R0)/K;
+const st={t:15,mat:'mdf',crit:'uau'};
+try{const s=JSON.parse(localStorage.getItem('eu-st')||'{}');if(TS.includes(s.t))st.t=s.t;if(MAT[s.mat])st.mat=s.mat;if(s.crit)st.crit=s.crit}catch(e){}
+const save=()=>{try{localStorage.setItem('eu-st',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const f1=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const f0=x=>Math.round(x).toLocaleString('pt-BR');
+
+/* came em espiral logaritmica */
+function body(t){return t<=14.5?{n:'S',D:34.5}:{n:'L',D:45}}
+function camGeo(t){const b=body(t);let rc=(b.D-t)/(2*Math.cos(B));rc=Math.min(RM,Math.max(R0,rc));const thc=Math.log(rc/R0)/K;return{b,rc,thc,rot:B-thc}}
+function cam(cx,cy,g,s,mir){const P=[];const add=(r,a)=>P.push((cx+r*Math.cos(a)*(mir?-1:1)*s).toFixed(1)+','+(cy+r*Math.sin(a)*s).toFixed(1));
+ for(let i=0;i<=48;i++){const th=TH*i/48;add(R0*Math.exp(K*th),g.rot+th)}
+ const a1=g.rot+TH+0.45,a2=g.rot-0.45+2*Math.PI;for(let i=0;i<=24;i++)add(6,a1+(a2-a1)*i/24);
+ return 'M'+P.join(' L')+' Z'}
+function garraSVG(t,s,W,H,full){
+ const g=camGeo(t),X=W/2,cy=H*0.5,D=g.b.D,hw=(D/2+RM+4)*s,top=cy-24*s,bot=cy+26*s,tw=t*s;
+ const px=D/2*s;
+ let o=`<path class="pl" d="M${X-hw},${top} h${hw-tw/2-6} v${(bot-top)-14*s} h${tw+12} v${-(bot-top)+14*s} h${hw-tw/2-6} v${bot-top} h${-2*hw} Z"/>`;
+ o+=`<rect class="m" x="${X-tw/2}" y="${full?8:6}" width="${tw}" height="${bot-14*s-(full?8:6)}"/>`;
+ o+=`<path class="p" d="${cam(X-px,cy,g,s,false)}"/><path class="p" d="${cam(X+px,cy,g,s,true)}"/>`;
+ o+=`<circle cx="${X-px}" cy="${cy}" r="${2.2*s}" fill="var(--pl2)"/><circle cx="${X+px}" cy="${cy}" r="${2.2*s}" fill="var(--pl2)"/>`;
+ if(full){
+  const cyc=cy+g.rc*Math.sin(B)*s,xl=X-tw/2,xr=X+tw/2;
+  o+=`<path class="as" d="M${X},${top+30} V${18}"/><path class="a" d="M${X-7},${22} L${X},${8} L${X+7},${22} Z"/>`;
+  o+=`<text class="lbl" x="${X+12}" y="${30}">F</text>`;
+  o+=`<path class="as" d="M${xl-58},${cyc} H${xl-6}"/><path class="a" d="M${xl-10},${cyc-6} L${xl-1},${cyc} L${xl-10},${cyc+6} Z"/>`;
+  o+=`<path class="as" d="M${xr+58},${cyc} H${xr+6}"/><path class="a" d="M${xr+10},${cyc-6} L${xr+1},${cyc} L${xr+10},${cyc+6} Z"/>`;
+  o+=`<text class="lbl" x="${X-hw+8}" y="${bot-10}">corpo ${g.b.n}</text><text class="lbl" x="${X+hw-150}" y="${bot-10}">setas laranja: F e N</text>`;
+ }
+ return o;
+}
+
+/* desenhos */
+const SV=(b)=>`<svg viewBox="0 0 240 150" aria-hidden="true">${b}</svg>`;
+const DR={
+'garra-espiral':()=>`<svg viewBox="0 0 440 330" aria-hidden="true">${garraSVG(15,4.4,440,330,false)}</svg>`,
+'catavento':()=>SV(`<rect class="pl" x="10" y="9" width="36" height="36" rx="6"/><rect class="pl" x="186" y="9" width="36" height="36" rx="6"/><rect class="pl" x="186" y="122" width="36" height="36" rx="6"/><rect class="pl" x="10" y="122" width="36" height="36" rx="6"/>
+<rect class="m" x="20" y="18" width="180" height="12"/><rect class="m" x="200" y="18" width="12" height="114"/><rect class="m" x="32" y="132" width="180" height="12"/><rect class="m" x="20" y="30" width="12" height="114"/>
+<path class="a" d="M188,46 L198,46 L193,70 Z"/><path class="k" d="M95,75 a22,22 0 1 1 22,22" /><path d="M112,92 l6,6 l-8,2 Z" fill="var(--ink)"/>`),
+'cunha-gravidade':()=>SV(`<rect class="m" x="40" y="6" width="14" height="140"/><path class="pl" d="M26,56 H96 V108 H70 V82 H62 V108 H26 Z"/><rect class="m" x="70" y="62" width="160" height="12"/>
+<path class="a" d="M54,74 L62,74 L62,104 L54,104 Z"/><path class="a" d="M62,74 L70,74 L66,104 L62,104 Z" opacity=".55"/>
+<path class="as" d="M150,30 V56"/><path class="a" d="M144,52 L150,61 L156,52 Z"/><text class="lbl" x="158" y="44">peso</text>
+<path class="as" d="M14,90 H34"/><path class="a" d="M30,84 L39,90 L30,96 Z"/>`),
+'laco-tensegrity':()=>SV(`<path class="m" d="M60,48 L160,48 L160,138 L60,138 Z"/><path class="m" d="M60,48 L100,22 L200,22 L160,48 Z" style="fill:var(--sheet);opacity:.85"/><path class="m" d="M160,48 L200,22 L200,112 L160,138 Z" style="opacity:.7"/>
+<path class="as" stroke-dasharray="6 4" d="M60,52 L160,52 L196,28 L100,28 Z"/><path class="as" stroke-dasharray="6 4" d="M60,134 L160,134 L196,110"/>
+${[[60,48],[160,48],[200,22],[100,22],[60,138],[160,138],[200,112]].map(p=>`<rect class="p" x="${p[0]-7}" y="${p[1]-7}" width="14" height="14" rx="3"/>`).join('')}<path class="a" d="M166,60 L184,60 L175,76 Z"/>`),
+'catraca-vernier':()=>SV(`<path class="pl" d="M20,30 H50 V110 H210 V130 H20 Z"/><polyline class="k" points="60,110 66,102 72,110 78,102 84,110 90,102 96,110 102,102 108,110 114,102 120,110 126,102 132,110 138,102 144,110 150,102 156,110 162,102 168,110 174,102 180,110 186,102 192,110 198,102 204,110"/>
+<rect class="m" x="50" y="10" width="40" height="92"/><path class="p" d="M90,30 H112 V96 H140 V104 H90 Z"/><path class="a" d="M116,96 l8,8 h-8 Z M126,96 l8,8 h-8 Z M136,96 l8,8 h-8 Z"/><rect x="92" y="40" width="5" height="50" fill="var(--ac)" opacity=".6"/>`),
+'bico-de-pato':()=>SV(`<path class="pl" d="M30,40 H70 V130 H30 Z"/><rect class="m" x="70" y="8" width="18" height="110"/><path class="p" d="M88,46 H104 V120 H88 Z"/>
+<path class="k" d="M104,80 L150,72 L196,80" stroke-width="5" stroke="var(--pl)"/><circle cx="104" cy="80" r="5" fill="var(--ac)"/><circle cx="150" cy="72" r="5" fill="var(--ac)"/><circle cx="196" cy="80" r="5" fill="var(--ac)"/><rect class="pl" x="196" y="40" width="20" height="90"/>
+<path class="a" d="M74,118 L86,118 L80,128 Z"/>`),
+'elitro':()=>SV(`<rect class="m" x="28" y="6" width="14" height="90"/><rect class="m" x="96" y="114" width="136" height="14"/>
+<path class="pl" d="M18,60 H52 V100 H18 Z"/><path class="pl" d="M86,104 H130 V138 H86 Z"/><path class="pl" d="M52,70 H80 V138 H52 Z" style="fill:var(--pl)"/>
+${[0,1,2].map(i=>`<ellipse cx="${60+i*0}" cy="${84+i*18}" rx="9" ry="5" fill="var(--pl2)" stroke="var(--pl)" stroke-width="1.5"/><ellipse cx="74" cy="${93+i*18}" rx="9" ry="5" fill="var(--pl)" stroke="var(--pl2)" stroke-width="1.5"/>`).join('')}`),
+'lamina-origami':()=>SV(`<rect class="pl" x="10" y="20" width="96" height="110" rx="3"/>${[44,60,76].map(y=>`<line x1="10" x2="106" y1="${y}" y2="${y}" stroke="var(--pl)" stroke-dasharray="4 3"/>`).join('')}<path class="a" d="M30,100 l8,16 l8,-16 Z M64,100 l8,16 l8,-16 Z"/>
+<rect class="m" x="160" y="10" width="16" height="130"/><path d="M150,40 V100 M150,40 H186 V100" fill="none" stroke="var(--pl)" stroke-width="4"/><path class="a" d="M152,60 l8,6 l-8,6 Z M184,70 l-8,6 l8,6 Z"/><text class="lbl" x="110" y="80">→</text>`)
+};
+
+/* conceitos */
+const C=[
+{id:'garra-espiral',n:'Garra Espiral',ins:'came de escalada (Friend), Gripple',line:'Dois cames em espiral logarítmica mordem as faces da chapa. Quanto mais se puxa, mais apertam.',
+ s:{uau:5,firm:4,univ:5,viab:3,custo:2},rng:'3–25 mm em 2 corpos com o mesmo came',
+ fit:(t,m)=>m==='acr'?[1,'serve com cames revestidos de TPU']:[2,'serve'],
+ pri:`<p>O came gira num pino. Quando a chapa é puxada, o atrito arrasta o came para um raio maior, e ele aperta mais. Na espiral logarítmica <span class="f">r = r₀·e<sup>θ·tan β</sup></span> o ângulo β entre a força e a normal é o mesmo em qualquer ponto, então o aperto não depende da espessura.</p><p>Aperto por came: <span class="f">N = F / (2·tan β)</span>. Não escorrega enquanto <span class="f">tan β &lt; μ</span>. Com β = 10° a chapa recebe cerca de 2,8 vezes a força de arrancamento em cada face.</p>`,
+ geo:['Cantoneira com duas luvas a 90°, cada uma com um par de cames opostos.','Came: r₀ = 10 mm, r<sub>máx</sub> = 16 mm, β = 10°, giro útil de 153°, largura 25 mm, face serrilhada com dentes de 0,6 mm a 60°.','Corpo S: pinos a 34,5 mm, luva 45 × 40 × 50 mm. Corpo L: pinos a 45 mm, luva 55 × 40 × 50 mm.','Mola de torção de aço Ø0,6 mm encosta o came na chapa; um gatilho comum aos dois cames abre a garra.','Pinos de aço Ø3 mm, furo H7 no corpo.'],
+ dims:t=>{const g=camGeo(t);return[`Corpo ${g.b.n}`,`came gira ${f0(g.thc/D2R)}° de 153°`,`contato em r = ${f1(g.rc)} mm`,t<=6?'150 N (50% em chapa fina)':'300 N de pico, 150 N contínuo']},
+ mat:['Cames: POM (acetal) ou PA6 com 30% de fibra de vidro, pela dureza do serrilhado e baixa fluência.','Corpo: PA12 sinterizado (SLS/MJF) no protótipo; PA6-GF30 injetado em série.','Versão acrílico: came com sobremoldagem de TPU 90A, μ ≥ 0,6, sem dentes.','Mola: aço inox. Evitar mola de PLA ou PETG, que relaxa.'],
+ fab:['Protótipo: corpo em SLS PA12 ou FDM PETG deitado no plano XY; cames usinados ou cortados a laser em POM de 25 mm.','Série: molde de 2 cavidades para o corpo (gaveta lateral para os furos dos pinos) e família de 4 cames. 6 a 7 peças por cantoneira.','Estimativa de molde no Brasil: R$ 40–100 mil para o conjunto (relatório 05).'],
+ tol:['A chapa não precisa de tolerância: cada came absorve ±3 mm sozinho.','Folga pino-furo ≤ 0,05 mm; folga lateral do came 0,2 mm.','Simetria dos dois pinos ±0,1 mm para os cames tocarem juntos.'],
+ carga:`<p>Arrancamento de 300 N: N = 300 / (2 × 0,176) ≈ 850 N por came. Área de contato serrilhada ≈ 6 × 25 = 150 mm², pressão ≈ 5,7 MPa, abaixo dos ~10 MPa em que a face do MDF começa a esmagar. O limite chega com F ≈ 530 N. Folga contra escorregar com serrilhado (μ ≈ 0,5): 0,5 / 0,176 ≈ 2,8.</p><p>Cisalhamento perpendicular à chapa é levado pelas paredes da luva: acima de 1 kN.</p>`,
+ mon:['Apertar o gatilho: os cames abrem.','Enfiar a chapa até o fundo da luva.','Soltar: a mola encosta os cames.','Dar um puxão firme: os cames assentam e mordem.'],
+ des:['Apertar o gatilho com o polegar e puxar a chapa. Sem ferramenta.','O serrilhado deixa marcas leves na face; numa remontagem, deslocar 2 mm.'],
+ pro:['Única ideia que é universal de verdade e ainda aperta sob carga.','Compensa sozinha a fluência do plástico e o afundamento do MDF: o came gira mais um pouco.','Nenhuma usinagem na chapa.'],
+ con:['Mais peças e mais cara da lista.','Volume visível (luva de 45–55 mm).','Marca a face do MDF; acrílico exige came de TPU.'],
+ risco:['Medir μ real do serrilhado no MDF por plano inclinado.','Vibração: a mola precisa manter contato; ensaio de 1 h em lixadeira orbital.','Afundamento do came no MDF após 30 dias sob carga.'],
+ ref:[['Cames de escalada, matemática da espiral (MIT, Custer)','https://web.mit.edu/people/custer/rocking/cams/cams.body.html'],['Curva do came (PDF)','https://web.mit.edu/people/custer/rocking/camcurve.pdf'],['Patente Gripple US5147145','https://patents.google.com/patent/US5147145'],['Embreagens de came (Machine Design)','https://www.machinedesign.com/archive/customizing-cam-clutches'],['Pressão admissível e IB do MDF: ficha Berneck','https://www.berneck.com.br/uploads/Ficha_Tecnica_HDF_e_MDF_Portugues_2025_3fc54fffed.pdf']]},
+
+{id:'catavento',n:'Catavento com Chave-Mestra',ins:'nexorade, móveis interbloqueados, tsugite',line:'Cada chapa encosta na seguinte como as pás de um catavento. Uma única chave trava a caixa inteira.',
+ s:{uau:5,firm:5,univ:3,viab:4,custo:3},rng:'3–25 mm com 2 nós e calços coloridos',
+ fit:(t,m)=>[2,'serve, com o calço da cor certa'],
+ pri:`<p>Estrutura recíproca: a borda de cada chapa apoia na face da próxima, girando em volta do canto. Isso faz a medida externa da caixa depender só do comprimento das chapas, não da espessura.</p><p>Travamento topológico: cada chapa só pode sair numa direção, e essa direção está bloqueada pela chapa seguinte. A última fica bloqueada por uma cunha 1:10 (5,7°), que não volta sozinha porque <span class="f">tan 5,7° = 0,10 &lt; μ ≈ 0,2–0,3</span>. A cunha tem um ferrolho com mola que só recua com um ímã encostado por fora.</p>`,
+ geo:['8 nós de vértice, cada um com três canais em U ortogonais dispostos em catavento.','Nó P: canal de 13 mm (chapas 3–12). Nó G: canal de 26 mm (chapas 15–25). Profundidade do canal 20 mm, comprimento 40 mm.','Calço em U encaixável, uma cor por espessura, com nervuras de esmagamento de 0,4 mm que absorvem ±0,3 mm.','Chave-mestra: cunha 1:10 de 60 mm em POM com ferrolho de aço e mola; ímã N52 de 10 × 3 mm recua o ferrolho através de 2 mm de parede.'],
+ dims:t=>{const n=t<=12?['Nó P',13]:['Nó G',26];const c=n[1]-t;return[n[0],c>0?`calço de ${f1(c)} mm`:'sem calço',`canal ${n[1]} mm`,t<=6?'200 N por nó':'500 N por nó']},
+ mat:['Nós: PA6-GF30 ou PA12 SLS (abas do canal trabalham em flexão).','Calços: PP colorido, porque as nervuras precisam esmagar sem trincar.','Chave: POM (atrito baixo e estável). Ferrolho e mola: aço inox. Ímã: neodímio N52 encapsulado.'],
+ fab:['Protótipo: FDM PETG com canais deitados; calços em PLA servem para teste curto.','Série: 1 molde para o nó (2 tamanhos como insertos), 1 molde família para os calços, chave por injeção.','Exige chapas cortadas no esquadro com ±0,5 mm de comprimento.'],
+ tol:['Canal: largura nominal +0,2 / +0,4 mm.','Calço: nervura interfere 0,4 mm e esmaga na montagem.','Comprimento das chapas: ±0,5 mm (cortado em serra esquadrejadeira ou CNC).'],
+ carga:`<p>A retenção é por forma, não por atrito. A aba do canal em PA6 (2,5 mm × 40 mm) suporta cerca de 3,7 kN antes de romper (relatório 03); a borda do MDF aguenta perto de 5 kN em compressão. Com fator 2 e fluência, projeto de 500 N por nó. A rigidez ao paralelogramo vem dos canais de 20 mm em três planos: o nó funciona como um esquadro.</p>`,
+ mon:['Encaixar o calço da cor da chapa em cada canal.','Montar fundo e laterais na ordem gravada nos nós (1 a 5).','Deslizar a tampa: ela é a última chapa.','Empurrar a chave-mestra até o clique do ferrolho.'],
+ des:['Encostar o ímã no ponto marcado: o ferrolho recua.','Puxar a chave e desmontar na ordem inversa. Nada desgasta.'],
+ pro:['A caixa mais firme da lista sem cola nem parafuso.','Desmonta infinitas vezes sem desgastar o MDF.','Tem um segredo: só quem tem o ímã abre.'],
+ con:['Ordem de montagem obrigatória.','Calços são peças a mais e podem se perder.','Serve para caixas de 90°; ângulos livres exigem outro nó.'],
+ risco:['Confirmar que a nervura do calço não afrouxa com umidade.','Testar a chave com 20 ciclos.','Força de retenção do ferrolho contra pancada.'],
+ ref:[['Móveis interbloqueados (Song et al., SIGGRAPH 2015)','https://sutd-cgl.github.io/supp/Publication/papers/2015-SIGGRAPH-InterlockFurniture.pdf'],['Estruturas recíprocas (Structure Magazine)','https://www.structuremag.org/article/reciprocal-frame-structures/'],['Travamento topológico (Dyskin, Estrin)','https://pmc.ncbi.nlm.nih.gov/articles/PMC4877644'],['Tsugite, juntas japonesas (GitHub)','https://github.com/marialarsson/tsugite'],['Ímã 10 × 3 mm N52 (Supermagnete)','https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-10mm-3mm_S-10-03-N52N']]},
+
+{id:'cunha-gravidade',n:'Cunha de Gravidade',ins:'pedra angular, cunha kusabi',line:'O peso da prateleira empurra uma cunha que aperta a lateral. Quanto mais carga, mais firme.',
+ s:{uau:4,firm:4,univ:3,viab:4,custo:4},rng:'3–25 mm com calço + ±0,8 mm de cunha',
+ fit:(t,m)=>m==='acr'?[2,'serve, versão sem dentes']:[2,'serve'],
+ pri:`<p>A prateleira apoia sobre a cunha. A cunha desce num bolso inclinado de 6° e empurra uma mandíbula contra a face da lateral, que fica presa entre essa mandíbula e o corpo. O aperto horizontal vale aproximadamente <span class="f">N ≈ W / (tan α + μ)</span>, ou 2,5 a 3,3 vezes o peso W.</p><p>A cunha não volta porque <span class="f">tan 6° = 0,105 &lt; μ</span>. E, se o plástico relaxar, a gravidade empurra a cunha mais um pouco: a junta se reaperta sozinha.</p>`,
+ geo:['Corpo em C de 70 × 52 × 30 mm que abraça a lateral, com bolso de 6° e trilho em cauda-de-andorinha.','Cunha de 30 mm de altura, curso de 15 mm, ajuste de 1,6 mm (±0,8).','Ressalto de apoio da prateleira: 40 × 10 × 4 mm.','Mesmo calço colorido do Catavento ocupa o resto do vão.'],
+ dims:t=>{const c=26-t;return['Corpo único',c>0.5?`calço de ${f1(c)} mm`:'sem calço','vão de 26 mm',t<=6?'150 N por apoio':'320 N por apoio']},
+ mat:['Corpo e ressalto: POM ou PA6-GF30.','Cunha: POM (atrito estável).','Face de contato: dentes de 0,4 mm para MDF; lisa ou TPU para acrílico.'],
+ fab:['Protótipo: FDM PETG com o ressalto impresso no plano XY (de pé ele rompe nas camadas).','Série: 2 moldes simples, sem gaveta.'],
+ tol:['Ângulo do bolso 6° ± 0,3°.','Curso da cunha cobre ±0,8 mm da chapa.','Usa os calços padronizados de 0,5 mm em 0,5 mm.'],
+ carga:`<p>Prateleira de 600 × 300 mm com 1,5 kg/dm² dá 265 N; com fator 2 e 4 apoios, 133 N por apoio. Aperto ≈ 2,5 × 133 = 330 N; atrito nas duas faces = 2 × 0,3 × 330 ≈ 200 N, maior que os 133 N: não escorrega. O ressalto de POM de 4 mm aguenta cerca de 320 N (relatório 05). O MDF sob o ressalto fica em 0,33 MPa.</p>`,
+ mon:['Encaixar o calço e abraçar a lateral na altura desejada.','Assentar a cunha no topo do bolso.','Apoiar a prateleira: a cunha desce e trava.'],
+ des:['Levantar a prateleira e empurrar a cunha para cima pelo furo de alívio.'],
+ pro:['Ideia elegante: a carga é o próprio aperto.','Corrige a fluência com a gravidade.','Peças simples e baratas.'],
+ con:['Só trabalha com carga vertical: prateleiras, fundos, tampos.','Sem carga, aperta pouco.','Corpo visível sob a prateleira.'],
+ risco:['Medir μ POM × MDF (estimado em 0,2–0,3).','Confirmar que a cunha não trava de vez (ângulo pequeno demais).'],
+ ref:[['Cunha e autotravamento (JoVE)','https://www.jove.com/science-education/v/14317/wedges'],['Cones e cunhas autotravantes (Newman Tools)','https://newmantools.com/tech/taper.htm'],['Carga de prateleiras (JLC, flecha)','https://www.jlconline.com/wp-content/uploads/sites/4/1995/practical-engineering-down-with-sagging-shelves-tcm96-1152873.pdf'],['IKEA wedge dowel','https://www.fastcompany.com/3067215/how-ikea-designs-a-new-dowel']]},
+
+{id:'laco-tensegrity',n:'Laço Tensegrity',ins:'tensegridade, cabrestante',line:'Oito cantoneiras que só posicionam e um cordão que, puxado uma vez, comprime a caixa inteira.',
+ s:{uau:5,firm:4,univ:5,viab:4,custo:4},rng:'3–25 mm numa peça só',
+ fit:(t,m)=>[2,m==='acr'?'serve, e é a melhor opção para acrílico':'serve'],
+ pri:`<p>As chapas só trabalham em compressão e o cordão só em tração, como numa estrutura de tensegridade. Ao passar por um canto de 90°, o cordão empurra o canto para dentro com <span class="f">R = 2·T·sen 45° ≈ 1,41·T</span>.</p><p>Cada volta pelo canto tem atrito: a tensão cai <span class="f">e<sup>−μθ</sup></span>, cerca de 12% por canto com μ = 0,08. O cleat fica no canto mais carregado, onde o efeito cabrestante ajuda a segurar.</p>`,
+ geo:['Cantoneira de vértice 40 × 40 × 40 mm com assento escalonado aberto: a chapa só encosta, sem canal.','Canal de 3 mm para o cordão nas arestas externas, com raio de 6 mm e acabamento liso.','Dois laços: anel superior e anel inferior. Um cleat de came em cada anel.','Cordão de 2 mm em poliéster pré-estirado ou Vectran (Dyneema tem fluência alta sob carga contínua).'],
+ dims:t=>[`Cantoneira única`,`assento usa o degrau de ${t<=9?'3–9':t<=18?'9–18':'18–25'} mm`,'cordão de 2 mm',t<=6?'250 N por canto':'420 N por canto'],
+ mat:['Cantoneiras: PA12 ou POM (cordão desliza melhor).','Cordão: poliéster pré-estirado ou Vectran, ruptura acima de 2 kN (estimativa para 2 mm).','Cleat: POM com came serrilhado.'],
+ fab:['Protótipo: FDM PETG, sem suporte.','Série: um molde, peça sem gaveta.'],
+ tol:['Chapas cortadas com ±1 mm bastam: o cordão absorve a diferença.','Raio do canal do cordão ≥ 3 vezes o diâmetro.'],
+ carga:`<p>Com T = 300 N, cada canto recebe cerca de 420 N de fechamento no primeiro canto e cerca de 280 N no último do anel. A tampa fica presa entre os dois anéis. Uma caixa fechada de 6 faces é rígida ao paralelogramo; uma caixa aberta precisa de um cordão em diagonal.</p>`,
+ mon:['Encostar as 6 chapas nas 8 cantoneiras.','Passar o cordão pelos canais de cada anel.','Puxar uma vez e prender no cleat.'],
+ des:['Soltar o cleat. Tudo se desfaz em segundos.'],
+ pro:['Uma puxada monta a caixa: efeito de mágica.','Funciona com qualquer espessura e com chapas mal cortadas.','Cantoneira barata e única.'],
+ con:['Cordão visível (pode virar elemento de design).','O cordão relaxa com o tempo e precisa de reaperto.','Caixa aberta exige diagonal.'],
+ risco:['Medir quanto o cordão perde de tensão em 30 dias.','Testar a queda de tensão por canto com dinamômetro de mala.'],
+ ref:[['Equação do cabrestante (MathWorld)','https://mathworld.wolfram.com/CapstanEquation.html'],['Abóbadas planas e travamento (Unibo)','https://cris.unibo.it/retrieve/ba830055-3fe4-470c-a96d-d448d35a22e6/design%20of%20flat%20vaults.pdf'],['Patente US11346382, aba sob tensão','https://patents.google.com/patent/US11346382']]},
+
+{id:'catraca-vernier',n:'Catraca Vernier',ins:'abraçadeira de nylon, paquímetro',line:'Uma mandíbula desliza numa cremalheira; três linguetas defasadas travam de 0,5 em 0,5 mm.',
+ s:{uau:3,firm:3,univ:5,viab:5,custo:4},rng:'3–25 mm num corpo só',
+ fit:(t,m)=>[2,m==='acr'?'serve, com almofada lisa':'serve'],
+ pri:`<p>A cremalheira tem passo de 1,5 mm, mas três linguetas defasadas de 0,5 mm fazem uma delas sempre cair num dente: resolução efetiva de 0,5 mm, como no nônio de um paquímetro. Uma almofada-mola de 0,8 mm de curso absorve o que sobra e mantém o aperto.</p><p>O dente é vertical (90°): a trava é positiva e não depende de atrito, por isso não solta com vibração.</p>`,
+ geo:['Corpo em L de 50 × 50 mm com trilho de 6 × 6 mm e cremalheira de 22 mm de curso.','Mandíbula deslizante com 3 linguetas de 0,6% de deformação em serviço.','Almofada-mola ortoplanar de 0,8 mm de curso na mandíbula.','Botão que levanta as três linguetas para soltar.'],
+ dims:t=>{const n=Math.round((t-3)/0.5);return['Corpo único',`dente ${n+1} de 45`,`folga restante ≤ 0,5 mm`,t<=6?'120 N':'200 N']},
+ mat:['POM: atrito baixo, ótimo para lingueta e mola.','Almofada: TPU 90A para acrílico.'],
+ fab:['Protótipo: FDM PETG; cremalheira deitada no plano XY.','Série: 2 peças injetadas (corpo e mandíbula), sem metal.'],
+ tol:['Passo da cremalheira 1,5 ± 0,02 mm.','Defasagem das linguetas 0,5 ± 0,05 mm.'],
+ carga:`<p>Aperto manual de 100–150 N fica travado na catraca. Arrancamento: 2 × 0,3 × 150 ≈ 90 N com face lisa, 200–300 N com microdentes de 0,4 mm no MDF (estimativa). Cargas perpendiculares à chapa são levadas pelo apoio do L nas faces: acima de 800 N.</p>`,
+ mon:['Encaixar a chapa no L.','Empurrar a mandíbula até apertar: ouve-se o clique.'],
+ des:['Apertar o botão e puxar a mandíbula.'],
+ pro:['O mais simples de fabricar e o mais robusto a vibração.','Um corpo para tudo de 3 a 25 mm.'],
+ con:['Aperto depende da mão de quem monta.','Pouco surpreendente visualmente.'],
+ risco:['Fluência da almofada sob aperto contínuo.','Desgaste das linguetas após 50 ciclos.'],
+ ref:[['Guia de snap-fit Bayer (PDF, MIT)','https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf'],['Snap-fit, UL Prospector parte 3','https://ulprospector.ul.com/1248/snapfit-3/'],['Por que fixações soltam com vibração (Hackaday)','https://hackaday.com/2017/06/08/nuts-and-bolts-keeping-it-tight']]},
+
+{id:'bico-de-pato',n:'Bico de Pato',ins:'ratoeira, alicate de pressão',line:'A própria chapa dispara uma alavanca de ponto morto que fecha a mandíbula com um clique.',
+ s:{uau:4,firm:3,univ:2,viab:4,custo:4},rng:'um tamanho por espessura (7 cores), ±0,8 mm',
+ fit:(t,m)=>[2,m==='acr'?'serve, com almofada de TPU':'serve'],
+ pri:`<p>Duas barras quase alinhadas formam um ponto morto (toggle). Perto do alinhamento, a força de fechamento é multiplicada por <span class="f">1 / (2·tan θ)</span>: com θ = 3°, cerca de 9,5 vezes. Ao passar do ponto morto, a peça fica estável fechada sem tensão nas barras.</p><p>A chapa entra, empurra o gatilho no fundo e a mandíbula fecha sozinha. Mecanismo complacente: dobradiças são flexões do próprio plástico.</p>`,
+ geo:['Corpo de 60 × 40 × 25 mm, peça única impressa ou injetada.','Mandíbula paralela por flexura, barras de 22 mm, articulações de 0,6 mm.','Almofada de TPU de 1,6 mm na mandíbula define o aperto e absorve ±0,8 mm.'],
+ dims:t=>[`Tamanho ${t} mm`,'almofada absorve ±0,8 mm',`boca de ${f1(t+0.4)} mm aberta`,t<=6?'120 N':'200 N'],
+ mat:['PA12 SLS (ideal para flexuras) ou PP injetado.','Almofada: TPU 90A.'],
+ fab:['Protótipo: SLS PA12; em FDM, só PETG e com as flexuras no plano XY.','Série: uma peça injetada + almofada sobremoldada.'],
+ tol:['Espessura das flexuras ±0,05 mm (define a força de disparo).'],
+ carga:`<p>Aperto de 150–250 N, definido pela compressão da almofada. Arrancamento de 200–300 N com dentes em MDF (estimativa). Disparo com cerca de 15 N da chapa contra o gatilho.</p>`,
+ mon:['Enfiar a chapa: clique.'],
+ des:['Empurrar a alavanca para trás do ponto morto.'],
+ pro:['Montagem com uma mão só e um clique satisfatório.','Peça única, sem metal.'],
+ con:['Um tamanho por espessura.','Flexuras perdem força com muitos ciclos.'],
+ risco:['Fadiga das flexuras após 100 ciclos.','Fluência da almofada.'],
+ ref:[['Mecanismos complacentes BYU','https://www.compliantmechanisms.byu.edu/patents'],['Viga biestável flambada (arXiv)','https://arxiv.org/pdf/1902.05038'],['Dobradiças vivas em PP (PlasticsToday)','https://www.plasticstoday.com/materials/design-polypropylene-part-design-part-2-living-hinges']]},
+
+{id:'elitro',n:'Élitro',ins:'besouro Phloeodes diabolicus',line:'Módulos iguais se encaixam entre si por lâminas elípticas copiadas da armadura de um besouro.',
+ s:{uau:4,firm:4,univ:2,viab:4,custo:5},rng:'um canal por espessura, mesma sutura',
+ fit:(t,m)=>m==='acr'?[1,'serve na versão lisa, com aperto menor']:[2,'serve'],
+ pri:`<p>O besouro <i>Phloeodes diabolicus</i> aguenta cerca de 149 N, 39 mil vezes o próprio peso, graças a uma sutura de lâminas elípticas (razão 1,8:1, contato a 25°) que se encaixam como quebra-cabeça. Quando sobrecarregada, a lâmina delamina aos poucos em vez de quebrar de uma vez.</p><p>Cada módulo tem um canal que abraça a chapa e uma sutura hermafrodita: a mesma peça encaixa em outra igual em L, T ou X.</p>`,
+ geo:['Módulo de 40 × 30 × 20 mm.','Sutura de 3 lâminas elípticas 9 × 5 mm a 25°.','Canal convergente (aba 0,6 mm mais estreita na boca) que trabalha como mola de 3 pontos, com dentes unidirecionais.'],
+ dims:t=>[`Canal ${t} mm`,`boca ${f1(t-0.6)} mm`,'sutura igual em todos',t<=6?'150 N':'300 N'],
+ mat:['PA12 SLS ou FDM PETG com as lâminas paralelas às camadas, para delaminar de modo gracioso.','Série: PP ou PA6.'],
+ fab:['Um molde serve para todas as junções (L, T, X).','Família de canais como insertos do molde.'],
+ tol:['Folga na sutura de 0,15 mm.'],
+ carga:`<p>A sutura com 600 mm² de interface deve resistir a 1–2 kN em cisalhamento (estimativa). O canal com dentes segura 250–400 N de arrancamento em MDF.</p>`,
+ mon:['Encaixar dois módulos pela sutura.','Empurrar a chapa no canal.'],
+ des:['Deslizar os módulos em sentido oposto.'],
+ pro:['Um molde para todos os ângulos.','História forte: biomimética real com dados da Nature.'],
+ con:['Um canal por espessura.','A sutura em plástico ainda não foi ensaiada.'],
+ risco:['Ensaiar a sutura em PA12 e PETG.'],
+ ref:[['Rivera et al., Nature 2020 (UC Irvine)','https://www.universityofcalifornia.edu/news/what-makes-insect-indestructible'],['Besouro "ironclad" (Purdue)','https://engineering.purdue.edu/Engr/AboutUs/News/Spotlights/2020/ironclad-beetles-tough-exoskeleton-could-inspire-stronger-materials'],['Patente US11346382, aba sob tensão','https://patents.google.com/patent/US11346382']]},
+
+{id:'lamina-origami',n:'Lâmina Origami',ins:'push-nut, papelão dobrado',line:'Uma folha plana de PP cortada a laser e dobrada vira um clipe com dentes que mordem.',
+ s:{uau:3,firm:2,univ:4,viab:5,custo:5},rng:'6–25 mm, um molde só, dobra escolhida',
+ fit:(t,m)=>m==='acr'?[0,'não serve: os dentes trincam o acrílico']:t<6?[0,'não serve abaixo de 6 mm']:[2,'serve'],
+ pri:`<p>Uma lâmina de PP de 1–1,5 mm, cortada plana, ganha linhas de dobra (dobradiças vivas) para cada espessura. Os dentes funcionam como um push-nut: entram fácil e travam na saída.</p>`,
+ geo:['Folha de 60 × 110 mm, PP de 1,2 mm.','Linhas de dobra para 6, 9, 12, 15, 18 e 25 mm.','Dentes de 4 mm a 30°.'],
+ dims:t=>t<6?['—','—','—','—']:[`Dobra na linha ${t}`,'dentes absorvem ±0,5 mm','lâmina 1,2 mm','100 N'],
+ mat:['PP (único plástico bom para dobradiça viva).'],
+ fab:['Corte a laser na mesma máquina que corta as chapas.','Em série, faca de corte: centavos por peça.'],
+ tol:['Linha de dobra ±0,2 mm.'],
+ carga:`<p>80–150 N por clipe (estimativa). Para caixas leves, organizadores e protótipos.</p>`,
+ mon:['Dobrar na linha da espessura.','Encaixar na borda.'],
+ des:['Levantar os dentes com uma espátula.'],
+ pro:['Custo mínimo.','Feita sem molde.'],
+ con:['A mais fraca da lista.','Não serve para acrílico.'],
+ risco:['Testar a fadiga das dobradiças.'],
+ ref:[['Push nuts (EngineerFix)','https://engineerfix.com/how-push-nuts-work-and-how-to-install-or-remove-them/'],['Dobradiças vivas em PP','https://www.plasticstoday.com/materials/design-polypropylene-part-design-part-2-living-hinges']]}
+];
+
+const CR={uau:'Fator uau',firm:'Firmeza',univ:'Universalidade',viab:'Viabilidade',custo:'Custo baixo'};
+
+/* hero */
+function hero(){
+ const t=+$('hT').value,F=+$('hF').value;
+ $('hTv').textContent=f1(t)+' mm';$('hFv').textContent=f0(F)+' N';
+ $('hero').innerHTML=garraSVG(t,4.4,440,330,true);
+ const g=camGeo(t),acr=st.mat==='acr',mu=acr?0.6:0.5,A=acr?200:150,N=F/(2*K),P=N/A,lim=acr?5:10;
+ $('hR').innerHTML=[[`Corpo ${g.b.n}`,'escolhido pela espessura'],[f0(g.thc/D2R)+'°','giro do came'],[f0(N)+' N','aperto por came'],[f1(P)+' MPa',P>lim?`acima do limite de ${lim} MPa`:`limite ${lim} MPa`],[f1(mu/K)+'×','folga contra escorregar']].map((r,i)=>`<div><b class="${i===3&&P>lim?'warn':''}">${r[0]}</b><span>${r[1]}</span></div>`).join('');
+}
+$('hT').addEventListener('input',hero);$('hF').addEventListener('input',hero);
+
+/* cards */
+const cls=['n','h','y'];
+function cards(){
+ $('chT').innerHTML=TS.map(t=>`<button aria-pressed="${t===st.t}" data-t="${t}">${t}</button>`).join('');
+ $('cards').innerHTML=C.map(c=>{const f=c.fit(st.t,st.mat);return`<a class="card" href="#${c.id}">${DR[c.id]()}<h3>${c.n}</h3><p>${c.line}</p><span class="tag"><span class="dot ${cls[f[0]]}"></span>${st.t} mm em ${MAT[st.mat]}: ${f[1]}</span><span class="tag small">${c.rng}</span></a>`}).join('');
+}
+$('chT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.t=+b.dataset.t;$('hT').value=st.t;save();cards();hero();route()});
+$('mat').addEventListener('change',e=>{st.mat=e.target.value;save();cards();hero();route()});
+
+/* comparacao */
+function cmp(){
+ $('crit').innerHTML=Object.keys(CR).map(k=>`<button aria-pressed="${k===st.crit}" data-k="${k}">${CR[k]}</button>`).join('');
+ const s=[...C].sort((a,b)=>b.s[st.crit]-a.s[st.crit]);const top=s[0].s[st.crit];
+ $('cmp').innerHTML=s.map(c=>`<div class="row"><a href="#${c.id}">${c.n}</a><span><i class="${c.s[st.crit]===top?'top':''}" style="width:${c.s[st.crit]*20}%"></i></span><b>${c.s[st.crit]}</b></div>`).join('');
+}
+$('crit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.crit=b.dataset.k;save();cmp()});
+
+/* ficha */
+const L=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const O=a=>'<ol>'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+function ficha(c){
+ const f=c.fit(st.t,st.mat);
+ return`<div class="in"><a class="back" href="#catalogo">← Voltar ao catálogo</a>
+<div class="fh" style="margin-top:12px"><div><h2>${c.n}</h2><p class="small">Inspiração: ${c.ins}</p><p class="lead">${c.line}</p>
+<div class="scores">${Object.keys(CR).map(k=>`<span>${CR[k]} <b>${c.s[k]}</b>/5</span>`).join('')}</div>
+<p class="tag"><span class="dot ${cls[f[0]]}"></span>${st.t} mm em ${MAT[st.mat]}: ${f[1]}. Faixa: ${c.rng}.</p></div>${DR[c.id]()}</div>
+<div class="sec"><h3>Princípio físico</h3>${c.pri}</div>
+<div class="cols"><div class="sec"><h3>Geometria</h3>${L(c.geo)}</div><div class="sec"><h3>Material</h3>${L(c.mat)}</div></div>
+<div class="sec"><h3>Dimensões por espessura de chapa</h3><div class="scroll"><table class="stack"><thead><tr><th>Chapa</th><th>Variante</th><th>Ajuste</th><th>Cota-chave</th><th>Carga de projeto</th></tr></thead><tbody>${TS.map(t=>{const d=c.dims(t);return`<tr class="${t===st.t?'cur':''}"><td>${t} mm</td>${d.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="small">Carga de projeto: força de arrancamento por conector, com fator de segurança 2 e redução por fluência. Em chapas de 3 e 6 mm o limite passa a ser a própria chapa.</p></div>
+<div class="cols"><div class="sec"><h3>Fabricação</h3>${L(c.fab)}</div><div class="sec"><h3>Tolerâncias</h3>${L(c.tol)}</div></div>
+<div class="sec"><h3>Carga estimada</h3>${c.carga}</div>
+<div class="cols"><div class="sec"><h3>Montagem</h3>${O(c.mon)}</div><div class="sec"><h3>Desmontagem</h3>${O(c.des)}</div></div>
+<div class="cols"><div class="sec"><h3>Prós</h3>${L(c.pro)}</div><div class="sec"><h3>Contras</h3>${L(c.con)}</div></div>
+<div class="cols"><div class="sec"><h3>Riscos e o que medir primeiro</h3>${L(c.risco)}</div><div class="sec"><h3>Referências</h3>${L(c.ref.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`))}</div></div>
+</div>`}
+function route(){
+ const id=location.hash.slice(1),c=C.find(x=>x.id===id),fs=$('ficha');
+ if(c){fs.hidden=false;fs.innerHTML=ficha(c);return true}
+ fs.hidden=true;fs.innerHTML='';return false
+}
+window.addEventListener('hashchange',()=>{if(route())$('ficha').scrollIntoView()});
+
+/* metodo */
+const FR=[['Marcenaria e ferragens','Toda ferragem genial segura por forma e aperta por cunha, came ou mola. Clamex P-14: 1.210 N em MDF, mas exige fresa própria.'],['Snap-fit e complacentes','Um encaixe que fica firme por anos não pode depender de tensão elástica permanente: o POM perde metade do módulo em 1.000 h.'],['Física e geometria','Nenhum truque viola a física; eles multiplicam forças. A espiral logarítmica é o único princípio que entrega universalidade sozinho.'],['Mercado e patentes','Nenhum produto cobre 3–25 mm. As patentes-chave (US4130262, EP0288195, US8011849) estão em domínio público.'],['Engenharia do MDF','O topo do MDF é o elo fraco (IB ≈ 0,55 MPa). A garra deve pegar a face, e a carga deve passar por forma.'],['Biomimética e adaptação','Besouro, tartaruga, porco-espinho e gecko inspiraram Élitro e a placa inclinada; cames e catracas resolvem a espessura.']];
+$('frentes').innerHTML=FR.map(f=>`<div class="sec"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+$('fix').innerHTML=['A Cunha de Gravidade foi estimada em 9,5× o peso, mas isso ignora o atrito durante o deslizamento. Refeita: 2,5 a 3,3×.','O came único de 6–25 mm precisaria girar 270°. Com giro realista de 153°, são dois corpos com o mesmo came.','O ponto de contato do came não fica na horizontal do pino, e sim 10° abaixo; o desenho acima já usa a geometria correta.','O Dyneema foi trocado por poliéster pré-estirado ou Vectran no Laço, porque flui sob carga contínua.'].map(x=>`<li>${x}</li>`).join('');
+$('mdf').innerHTML=[['Espessura real','±0,2 mm até 19 mm; BP soma 0,1–0,2 mm por face','O encaixe deve absorver pelo menos ±0,8 mm'],['Ligação interna (IB)','0,55 MPa em 15–18 mm','Nunca usar cunha que abre o topo da chapa'],['Arrancamento de parafuso','1.000+ N na face; 79 N no topo molhado','Prender pela face'],['Fluência do MDF','deformação final chega a 3,25× a inicial (Eurocode 5)','Aperto precisa de mola de reserva'],['Caixa sem fundo','0,2 mm de folga vira 2,7 mm de bambo numa caixa de 400 mm','Fundo ou nó com rigidez angular'],['Acrílico','3 mm nominal mede 2,3–3,7 mm; trinca sob tensão acima de 5–7 MPa','Almofada de TPU, nada pontiagudo']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('tst').innerHTML=['Atrito: plano inclinado com cada plástico sobre MDF, compensado e acrílico; ler o ângulo em que escorrega (μ = tan do ângulo).','Arrancamento: pendurar garrafas de água ou um dinamômetro de mala na chapa até soltar.','Fluência: deixar 30 dias carregado, metade a 23 °C e metade num carro ao sol, medindo o aperto antes e depois.','Vibração: uma hora sobre uma lixadeira orbital desligada da lixa.','Ciclos: montar e desmontar 20 vezes, medindo o arrancamento a cada 5.'].map(x=>`<li>${x}</li>`).join('');
+
+$('mat').value=st.mat;$('hT').value=st.t;
+cards();cmp();hero();
+if(route())requestAnimationFrame(()=>$('ficha').scrollIntoView());
+}
+</script>
+</body>
+</html>
