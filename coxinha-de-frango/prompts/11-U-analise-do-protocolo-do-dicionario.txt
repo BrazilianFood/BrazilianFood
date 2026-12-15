@@ -1,0 +1,8 @@
+PROMPT 11 — USUÁRIO — Análise do Protocolo do Dicionário
+Ordem: 11º prompt do usuário · Origem: usuário (na íntegra) · Aspecto: Dicionário, protocolo externo
+Data: 2026-12-15 · Versão resultante: 1.3.0 (sem mudança de versão)
+========================================================================================
+
+No github do brazilianfood tem um protocolo de dicionário. Dê uma olhada nele e faça uma análise
+
+Resposta seguinte do usuário (botão): "Post adoption report" — publicar a análise como relato de adoção.

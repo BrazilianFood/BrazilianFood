@@ -52,7 +52,7 @@ CONSTANTE_RE = re.compile(r"^_?[A-Z][A-Z0-9_]+$")
 HISTORICO_PADRAO = [{"versao": "1.0.0", "data": "2026-11-21", "nota": "Entrada criada."}]
 
 #: Pastas/arquivos que precisam ter entrada do tipo Arquivo.
-ARQUIVOS_DOCUMENTADOS = ("app/**/*", "launcher/*", "tests/*", "prompts/*", "*")
+ARQUIVOS_DOCUMENTADOS = ("app/**/*", "launcher/*", "tests/*", "prompts/*", "docs/**/*", "*")
 ARQUIVOS_IGNORADOS = ("**/__pycache__/*", "*.pyc", ".venv/*", "data/*", "downloads/*", ".git/*",
                       ".pytest_cache/*", "launcher/build/*", "*.spec", ".env")
 

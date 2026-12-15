@@ -1,0 +1,20 @@
+PROMPT 11.1 — ASSISTENTE (prompt interno) — Análise do protocolo e relato de adoção
+Ordem: derivado do prompt 11 · Origem: assistente · Aspecto: Dicionário Atômico 0.5
+Data: 2026-12-15
+========================================================================================
+
+ANÁLISE
+- Ler a versão 0.5 (texto, esquema, verificador), os estudos 01 a 07 e as issues #1 a #24.
+- Medir na prática: exportar o Dicionário da Coxinha para dicionario-atomico/0.5 (sem mudar o
+  Dicionário original) e rodar o verificador oficial com --primeira.
+- Resultado: V1, V2, V7 e os módulos M-PAG, M-CAT, M-HIS, M-FLX e M-COD passam; cobertura 94%;
+  NÃO CONFORME por (1) textos que explicam a sintaxe [[…]] (10), (2) entradas com padrão de
+  arquivos (4 entradas → 48 falhas), (3) dois .tmp soltos pelo yt-dlp (defeito da Coxinha).
+- Achados colaterais na Coxinha: histórico com a mesma data em todos os registros; .tmp na raiz
+  porque as análises não indicam pasta temporária ao yt-dlp.
+
+RELATO DE ADOÇÃO
+- docs/dicionario-atomico/: RELATO.md, exportar.py e coxinha.json; entradas DIC-ARQ-0046 a 0048;
+  a regra de completude passa a olhar também docs/.
+- Publicar a pasta no repositório da conta e abrir a issue (exige sessão no github.com, feita pelo
+  usuário no navegador do app; o assistente não digita senhas).
