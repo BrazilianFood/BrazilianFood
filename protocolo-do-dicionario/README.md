@@ -1,5 +1,9 @@
 # Protocolo do Dicionário Atômico
 
+> **O protocolo mudou de endereço.** A partir de 2026-12-15, ele vive no repositório próprio **[BrazilianFood/dicionario-atomico](https://github.com/BrazilianFood/dicionario-atomico)**, com licença, um README para quem vai adotar e as próximas versões. Esta pasta continua aqui, intacta, para não quebrar os endereços já publicados, mas não recebe versões novas. Propostas novas vão para as [issues do repositório novo](https://github.com/BrazilianFood/dicionario-atomico/issues) (Proposta 023, #24).
+>
+> **Licença:** o texto (protocolos, estudo e READMEs) está sob [CC BY 4.0](LICENSE-CC-BY-4.0), e o código e os dados (verificadores, testes, esquemas e exemplos) sob [MIT](LICENSE). A licença vale para todas as versões desta pasta, da 0.1 à 0.5.
+
 > O mínimo indivisível para que um sistema documente a si mesmo por completo: entradas com identidade estável, ligadas entre si, cobrindo tudo o que o sistema declara existir. Todo o resto é livre.
 >
 > *Lema: "A essência máxima é a liberdade máxima".*
